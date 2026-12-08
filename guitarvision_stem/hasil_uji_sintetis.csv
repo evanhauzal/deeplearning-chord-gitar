@@ -1,0 +1,43 @@
+senar,offset_acuan_cent,cent_terukur,galat_abs_cent,pesan,pesan_diharapkan,arah_benar
+E2,-50,-47.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+E2,-25,-27.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+E2,-10,-7.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+E2,0,2.5,2.5,sudah pas,sudah pas,True
+E2,10,12.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+E2,25,22.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+E2,50,52.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+A2,-50,-47.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+A2,-25,-27.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+A2,-10,-7.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+A2,0,2.5,2.5,sudah pas,sudah pas,True
+A2,10,12.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+A2,25,22.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+A2,50,52.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+D3,-50,-47.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+D3,-25,-27.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+D3,-10,-7.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+D3,0,2.5,2.5,sudah pas,sudah pas,True
+D3,10,12.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+D3,25,22.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+D3,50,52.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+G3,-50,-47.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+G3,-25,-27.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+G3,-10,-7.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+G3,0,2.5,2.5,sudah pas,sudah pas,True
+G3,10,12.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+G3,25,22.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+G3,50,52.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+B3,-50,-47.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+B3,-25,-27.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+B3,-10,-7.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+B3,0,2.5,2.5,sudah pas,sudah pas,True
+B3,10,12.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+B3,25,22.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+B3,50,52.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+E4,-50,-47.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+E4,-25,-27.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+E4,-10,-7.5,2.5,"terlalu rendah, kencangkan","terlalu rendah, kencangkan",True
+E4,0,2.5,2.5,sudah pas,sudah pas,True
+E4,10,12.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+E4,25,22.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True
+E4,50,52.5,2.5,"terlalu tinggi, kendurkan","terlalu tinggi, kendurkan",True

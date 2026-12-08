@@ -1,0 +1,6 @@
+OpenCV Zoo - MediaPipe palm detection and hand pose estimation
+https://github.com/opencv/opencv_zoo/tree/48b10fa505aeb51fbd127fc60a5c660040e823b7/models
+
+palm_detection_mediapipe and handpose_estimation_mediapipe
+Each original Python wrapper and its February 2023 ONNX weights are
+included under the corresponding Apache 2.0 license in this directory.

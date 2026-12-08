@@ -1,0 +1,22 @@
+=== Ringkasan per senar ===
+senar  jumlah  mae_cent  akurasi_arah
+   A2       7       2.5         100.0
+   B3       7       2.5         100.0
+   D3       7       2.5         100.0
+   E2       7       2.5         100.0
+   E4       7       2.5         100.0
+   G3       7       2.5         100.0
+
+=== Confusion matrix ===
+               pred_rendah  pred_pas  pred_tinggi
+aktual_rendah           18         0            0
+aktual_pas               0         6            0
+aktual_tinggi            0         0           18
+
+=== Ringkasan keseluruhan ===
+Total klip             : 42
+Berhasil terdeteksi    : 42
+Gagal terdeteksi/file  : 0
+MAE cent               : 2.500
+Ketepatan arah         : 100.00%
+Detail CSV             : /mnt/data/guitarvision_stem/hasil_evaluasi_demo_sintetis.csv

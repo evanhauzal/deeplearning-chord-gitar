@@ -1,0 +1,17 @@
+{
+  "model": "MobileNetV3_AudioCNN",
+  "best_epoch": 25,
+  "best_validation_score": 0.6201120822027514,
+  "test": {
+    "top1_accuracy": 0.8653846153846154,
+    "top3_accuracy": 0.9519230769230769,
+    "macro_f1": 0.49653258772873177,
+    "category_accuracy": 0.8798076923076923,
+    "samples": 208,
+    "loss": 0.8989002888019269
+  },
+  "training_seconds": 68.00867039999866,
+  "latency_ms_forward_batch1": 11.348052000103053,
+  "parameters_millions": 1.733991,
+  "batch_size": 64
+}

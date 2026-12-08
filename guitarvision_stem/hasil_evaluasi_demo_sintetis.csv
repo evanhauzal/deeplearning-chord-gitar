@@ -1,0 +1,43 @@
+file,senar,noise,acuan_cent,ukur_cent,galat_abs_cent,label_acuan,label_ukur,arah_benar,terdeteksi,keterangan
+demo_rekaman_sintetis/E2_m50.wav,E2,tanpa_noise,-50.0,-47.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/E2_m25.wav,E2,tanpa_noise,-25.0,-27.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/E2_m10.wav,E2,tanpa_noise,-10.0,-7.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/E2_0.wav,E2,tanpa_noise,0.0,2.5,2.5,pas,pas,True,True,sudah pas
+demo_rekaman_sintetis/E2_p10.wav,E2,tanpa_noise,10.0,12.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/E2_p25.wav,E2,tanpa_noise,25.0,22.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/E2_p50.wav,E2,tanpa_noise,50.0,52.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/A2_m50.wav,A2,tanpa_noise,-50.0,-47.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/A2_m25.wav,A2,tanpa_noise,-25.0,-27.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/A2_m10.wav,A2,tanpa_noise,-10.0,-7.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/A2_0.wav,A2,tanpa_noise,0.0,2.5,2.5,pas,pas,True,True,sudah pas
+demo_rekaman_sintetis/A2_p10.wav,A2,tanpa_noise,10.0,12.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/A2_p25.wav,A2,tanpa_noise,25.0,22.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/A2_p50.wav,A2,tanpa_noise,50.0,52.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/D3_m50.wav,D3,tanpa_noise,-50.0,-47.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/D3_m25.wav,D3,tanpa_noise,-25.0,-27.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/D3_m10.wav,D3,tanpa_noise,-10.0,-7.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/D3_0.wav,D3,tanpa_noise,0.0,2.5,2.5,pas,pas,True,True,sudah pas
+demo_rekaman_sintetis/D3_p10.wav,D3,tanpa_noise,10.0,12.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/D3_p25.wav,D3,tanpa_noise,25.0,22.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/D3_p50.wav,D3,tanpa_noise,50.0,52.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/G3_m50.wav,G3,tanpa_noise,-50.0,-47.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/G3_m25.wav,G3,tanpa_noise,-25.0,-27.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/G3_m10.wav,G3,tanpa_noise,-10.0,-7.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/G3_0.wav,G3,tanpa_noise,0.0,2.5,2.5,pas,pas,True,True,sudah pas
+demo_rekaman_sintetis/G3_p10.wav,G3,tanpa_noise,10.0,12.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/G3_p25.wav,G3,tanpa_noise,25.0,22.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/G3_p50.wav,G3,tanpa_noise,50.0,52.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/B3_m50.wav,B3,tanpa_noise,-50.0,-47.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/B3_m25.wav,B3,tanpa_noise,-25.0,-27.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/B3_m10.wav,B3,tanpa_noise,-10.0,-7.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/B3_0.wav,B3,tanpa_noise,0.0,2.5,2.5,pas,pas,True,True,sudah pas
+demo_rekaman_sintetis/B3_p10.wav,B3,tanpa_noise,10.0,12.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/B3_p25.wav,B3,tanpa_noise,25.0,22.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/B3_p50.wav,B3,tanpa_noise,50.0,52.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/E4_m50.wav,E4,tanpa_noise,-50.0,-47.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/E4_m25.wav,E4,tanpa_noise,-25.0,-27.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/E4_m10.wav,E4,tanpa_noise,-10.0,-7.5,2.5,rendah,rendah,True,True,"terlalu rendah, kencangkan"
+demo_rekaman_sintetis/E4_0.wav,E4,tanpa_noise,0.0,2.5,2.5,pas,pas,True,True,sudah pas
+demo_rekaman_sintetis/E4_p10.wav,E4,tanpa_noise,10.0,12.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/E4_p25.wav,E4,tanpa_noise,25.0,22.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"
+demo_rekaman_sintetis/E4_p50.wav,E4,tanpa_noise,50.0,52.5,2.5,tinggi,tinggi,True,True,"terlalu tinggi, kendurkan"

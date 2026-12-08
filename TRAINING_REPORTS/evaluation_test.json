@@ -1,0 +1,92 @@
+{
+  "best_epoch": 9,
+  "best_validation_macro_f1": 0.2544780755307071,
+  "test": {
+    "top1_accuracy": 0.5769230769230769,
+    "top3_accuracy": 0.7067307692307693,
+    "macro_f1": 0.2514633802568738,
+    "category_accuracy": 0.9038461538461539,
+    "samples": 208,
+    "loss": 2.640395054450402
+  },
+  "evaluated_pairs": 208,
+  "category_breakdown": [
+    {
+      "kategori_5": "major",
+      "accuracy": 1.0,
+      "correct": 100,
+      "support": 100
+    },
+    {
+      "kategori_5": "minor",
+      "accuracy": 0.8421052631578947,
+      "correct": 32,
+      "support": 38
+    },
+    {
+      "kategori_5": "sus",
+      "accuracy": 0.25,
+      "correct": 1,
+      "support": 4
+    },
+    {
+      "kategori_5": "#",
+      "accuracy": 0.8333333333333334,
+      "correct": 35,
+      "support": 42
+    },
+    {
+      "kategori_5": "7",
+      "accuracy": 0.8333333333333334,
+      "correct": 20,
+      "support": 24
+    }
+  ],
+  "coverage": {
+    "train": {
+      "split": "train",
+      "audio_total": 754,
+      "gambar_total": 3117,
+      "kelas_audio_tanpa_gambar": [],
+      "kelas_gambar_tanpa_audio": [],
+      "audio_tidak_dapat_dipasangkan": 0,
+      "gambar_tidak_dapat_dipasangkan": 0,
+      "jumlah_pasangan_per_epoch": 3326
+    },
+    "val": {
+      "split": "val",
+      "audio_total": 164,
+      "gambar_total": 104,
+      "kelas_audio_tanpa_gambar": [
+        "C_sus",
+        "D_7",
+        "D_sus",
+        "E_7",
+        "F_sus",
+        "G_sus"
+      ],
+      "kelas_gambar_tanpa_audio": [
+        "B_sus"
+      ],
+      "audio_tidak_dapat_dipasangkan": 11,
+      "gambar_tidak_dapat_dipasangkan": 1,
+      "jumlah_pasangan_per_epoch": 202
+    },
+    "test": {
+      "split": "test",
+      "audio_total": 164,
+      "gambar_total": 104,
+      "kelas_audio_tanpa_gambar": [
+        "Bs_maj",
+        "C_sus",
+        "D_sus",
+        "E_sus",
+        "F_sus"
+      ],
+      "kelas_gambar_tanpa_audio": [],
+      "audio_tidak_dapat_dipasangkan": 5,
+      "gambar_tidak_dapat_dipasangkan": 0,
+      "jumlah_pasangan_per_epoch": 208
+    }
+  }
+}

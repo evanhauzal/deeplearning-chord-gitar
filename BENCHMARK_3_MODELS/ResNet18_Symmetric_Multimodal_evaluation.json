@@ -1,0 +1,17 @@
+{
+  "model": "ResNet18_Symmetric_Multimodal",
+  "best_epoch": 4,
+  "best_validation_score": 0.46892466439641434,
+  "test": {
+    "top1_accuracy": 0.6923076923076923,
+    "top3_accuracy": 0.8125,
+    "macro_f1": 0.31119849870004834,
+    "category_accuracy": 0.7980769230769231,
+    "samples": 208,
+    "loss": 1.7945407720712514
+  },
+  "training_seconds": 138.4267671000125,
+  "latency_ms_forward_batch1": 7.049899999983609,
+  "parameters_millions": 22.814567,
+  "batch_size": 64
+}

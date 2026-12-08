@@ -1,0 +1,47 @@
+{
+  "train": {
+    "split": "train",
+    "audio_total": 2934,
+    "gambar_total": 3117,
+    "kelas_audio_tanpa_gambar": [],
+    "kelas_gambar_tanpa_audio": [],
+    "audio_tidak_dapat_dipasangkan": 0,
+    "gambar_tidak_dapat_dipasangkan": 0,
+    "jumlah_pasangan_per_epoch": 4988
+  },
+  "val": {
+    "split": "val",
+    "audio_total": 164,
+    "gambar_total": 104,
+    "kelas_audio_tanpa_gambar": [
+      "C_sus",
+      "D_7",
+      "D_sus",
+      "E_7",
+      "F_sus",
+      "G_sus"
+    ],
+    "kelas_gambar_tanpa_audio": [
+      "B_sus"
+    ],
+    "audio_tidak_dapat_dipasangkan": 11,
+    "gambar_tidak_dapat_dipasangkan": 1,
+    "jumlah_pasangan_per_epoch": 202
+  },
+  "test": {
+    "split": "test",
+    "audio_total": 164,
+    "gambar_total": 104,
+    "kelas_audio_tanpa_gambar": [
+      "Bs_maj",
+      "C_sus",
+      "D_sus",
+      "E_sus",
+      "F_sus"
+    ],
+    "kelas_gambar_tanpa_audio": [],
+    "audio_tidak_dapat_dipasangkan": 5,
+    "gambar_tidak_dapat_dipasangkan": 0,
+    "jumlah_pasangan_per_epoch": 208
+  }
+}

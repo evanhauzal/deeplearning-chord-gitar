@@ -1,0 +1,17 @@
+{
+  "model": "EfficientNetB0_GatedAttention_Multimodal",
+  "best_epoch": 10,
+  "best_validation_score": 0.4999334519526413,
+  "test": {
+    "top1_accuracy": 0.6923076923076923,
+    "top3_accuracy": 0.8557692307692307,
+    "macro_f1": 0.29975277548306944,
+    "category_accuracy": 0.7980769230769231,
+    "samples": 208,
+    "loss": 1.5913199736521795
+  },
+  "training_seconds": 163.80026639996504,
+  "latency_ms_forward_batch1": 15.212416000140365,
+  "parameters_millions": 5.126083,
+  "batch_size": 64
+}

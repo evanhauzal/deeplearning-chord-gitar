@@ -1,0 +1,2241 @@
+{
+  "dataset_roots": {
+    "Chord_Labeled": "datasets/data teman/Chord_Labeled",
+    "INDOOR_labeled": "datasets/data teman/INDOOR_labeled",
+    "gambar ss": "datasets/data teman/gambar ss"
+  },
+  "label_count": 46,
+  "available_shape_count": 46,
+  "missing_shape_labels": [],
+  "catalog": [
+    {
+      "label": "A",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Major/A.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Major/A.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MAJOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MAJOR/A.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "A",
+      "fingering": [
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 2,
+          "finger": 3
+        }
+      ]
+    },
+    {
+      "label": "A#",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Kres"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Kres/A#.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Kres"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Kres/A#.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "#"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/#/A#.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "A#",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 4,
+          "fret": 3,
+          "finger": 2
+        },
+        {
+          "string": 3,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 2,
+          "fret": 3,
+          "finger": 4
+        },
+        {
+          "string": 1,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "A7",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/7/A7.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/7/A7.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/7/A7.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "A7",
+      "fingering": [
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 2,
+          "finger": 3
+        }
+      ]
+    },
+    {
+      "label": "Am",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Minor/Am.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Minor/Am.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MINOR"
+          ],
+          "file_count": 2,
+          "files": [
+            "datasets/data teman/gambar ss/MINOR/A Minor(1).png",
+            "datasets/data teman/gambar ss/MINOR/A minor.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Am",
+      "fingering": [
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 3
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "Asus",
+      "sources": {
+        "gambar ss": {
+          "categories": [
+            "SUS"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/SUS/Asus.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Asus4",
+      "fingering": [
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 3,
+          "finger": 3
+        }
+      ]
+    },
+    {
+      "label": "Asus2",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Sus/Asus2.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Sus/Asus2.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Asus2",
+      "fingering": [
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 2
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Major/B.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MAJOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MAJOR/B.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "B",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 4,
+          "fret": 4,
+          "finger": 2
+        },
+        {
+          "string": 3,
+          "fret": 4,
+          "finger": 3
+        },
+        {
+          "string": 2,
+          "fret": 4,
+          "finger": 4
+        },
+        {
+          "string": 1,
+          "fret": 2,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "B#",
+      "sources": {
+        "gambar ss": {
+          "categories": [
+            "#"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/#/B#.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "C",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "B7",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/7/B7.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/7/B7.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/7/B7.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "B7",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 4,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 3
+        },
+        {
+          "string": 1,
+          "fret": 2,
+          "finger": 4
+        }
+      ]
+    },
+    {
+      "label": "Bm",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Minor/Bm.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 2,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Minor/Bm.jpg",
+            "datasets/data teman/INDOOR_labeled/Training/Minor/Bm_02.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MINOR"
+          ],
+          "file_count": 2,
+          "files": [
+            "datasets/data teman/gambar ss/MINOR/B MINOR.png",
+            "datasets/data teman/gambar ss/MINOR/B Minor(1).png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Bm",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 4,
+          "fret": 4,
+          "finger": 3
+        },
+        {
+          "string": 3,
+          "fret": 4,
+          "finger": 4
+        },
+        {
+          "string": 2,
+          "fret": 3,
+          "finger": 2
+        },
+        {
+          "string": 1,
+          "fret": 2,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "Bsus",
+      "sources": {
+        "gambar ss": {
+          "categories": [
+            "SUS"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/SUS/Bsus.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Bsus4",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 4,
+          "fret": 4,
+          "finger": 2
+        },
+        {
+          "string": 3,
+          "fret": 4,
+          "finger": 3
+        },
+        {
+          "string": 2,
+          "fret": 5,
+          "finger": 4
+        },
+        {
+          "string": 1,
+          "fret": 2,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "Bsus2",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Sus/Bsus2.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Sus/Bsus2.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Bsus2",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 4,
+          "fret": 4,
+          "finger": 3
+        },
+        {
+          "string": 3,
+          "fret": 4,
+          "finger": 4
+        },
+        {
+          "string": 2,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 2,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "C",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Major/C.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Major/C.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MAJOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MAJOR/C.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "C",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "C#",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Kres"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Kres/C#.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Kres"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Kres/C#.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "#"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/#/C#.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "C#",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 4,
+          "finger": 1
+        },
+        {
+          "string": 4,
+          "fret": 6,
+          "finger": 2
+        },
+        {
+          "string": 3,
+          "fret": 6,
+          "finger": 3
+        },
+        {
+          "string": 2,
+          "fret": 6,
+          "finger": 4
+        },
+        {
+          "string": 1,
+          "fret": 4,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "C#sus2",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Sus/C#sus2.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Sus/C#sus2.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "C#sus2",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 4,
+          "finger": 1
+        },
+        {
+          "string": 4,
+          "fret": 6,
+          "finger": 3
+        },
+        {
+          "string": 3,
+          "fret": 6,
+          "finger": 4
+        },
+        {
+          "string": 2,
+          "fret": 4,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 4,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "C7",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/7/C7.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/7/C7.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/7/C7.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "C7",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 3,
+          "fret": 3,
+          "finger": 4
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "Cm",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Minor/Cm.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Minor/Cm.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MINOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MINOR/C MINOR.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Cm",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 3,
+          "finger": 1
+        },
+        {
+          "string": 4,
+          "fret": 5,
+          "finger": 3
+        },
+        {
+          "string": 3,
+          "fret": 5,
+          "finger": 4
+        },
+        {
+          "string": 2,
+          "fret": 4,
+          "finger": 2
+        },
+        {
+          "string": 1,
+          "fret": 3,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "Csus",
+      "sources": {
+        "gambar ss": {
+          "categories": [
+            "SUS"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/SUS/Csus.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Csus4",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 3,
+          "finger": 4
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 1,
+          "finger": 2
+        }
+      ]
+    },
+    {
+      "label": "D",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Major/D.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Major/D.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MAJOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MAJOR/D.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "D",
+      "fingering": [
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 2,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 1,
+          "fret": 2,
+          "finger": 2
+        }
+      ]
+    },
+    {
+      "label": "D#",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Kres"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Kres/D#.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Kres"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Kres/D#.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "#"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/#/D#.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "D#",
+      "fingering": [
+        {
+          "string": 4,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 3,
+          "fret": 3,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 4,
+          "finger": 4
+        },
+        {
+          "string": 1,
+          "fret": 3,
+          "finger": 3
+        }
+      ]
+    },
+    {
+      "label": "D#sus2",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Sus/D#sus2.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "D#sus2",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 6,
+          "finger": 1
+        },
+        {
+          "string": 5,
+          "fret": 8,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 8,
+          "finger": 4
+        },
+        {
+          "string": 3,
+          "fret": 8,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 6,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 6,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "D7",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/7/D7.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/7/D7.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "D7",
+      "fingering": [
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 2,
+          "finger": 3
+        }
+      ]
+    },
+    {
+      "label": "Dm",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Minor/Dm.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Minor/Dm.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MINOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MINOR/D Minor.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Dm",
+      "fingering": [
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 1,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "Dsus",
+      "sources": {
+        "gambar ss": {
+          "categories": [
+            "SUS"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/SUS/Dsus.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Dsus4",
+      "fingering": [
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 2,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 1,
+          "fret": 3,
+          "finger": 4
+        }
+      ]
+    },
+    {
+      "label": "Dsus4",
+      "sources": {
+        "INDOOR_labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Sus/Dsus4.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Dsus4",
+      "fingering": [
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 2,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 1,
+          "fret": 3,
+          "finger": 4
+        }
+      ]
+    },
+    {
+      "label": "E",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Major/E.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Major/E.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MAJOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MAJOR/E.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "E",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 3
+        },
+        {
+          "string": 3,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "E#",
+      "sources": {
+        "gambar ss": {
+          "categories": [
+            "#"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/#/E#.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "F",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 5,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 3,
+          "finger": 4
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "E7",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/7/E7.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/7/E7.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "E7",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 3,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "Em",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Minor/Em.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Minor/Em.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MINOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MINOR/E MINOR.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Em",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 3
+        }
+      ]
+    },
+    {
+      "label": "Esus",
+      "sources": {
+        "gambar ss": {
+          "categories": [
+            "SUS"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/SUS/Esus.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Esus4",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 3
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 4
+        }
+      ]
+    },
+    {
+      "label": "Esus4",
+      "sources": {
+        "INDOOR_labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Sus/Esus4.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Esus4",
+      "fingering": [
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 4,
+          "fret": 2,
+          "finger": 3
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 4
+        }
+      ]
+    },
+    {
+      "label": "F",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Major/F.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Major/F.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MAJOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MAJOR/F.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "F",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 5,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 3,
+          "finger": 4
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "F#",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Kres"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Kres/F#.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Kres"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Kres/F#.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "#"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/#/F#.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "F#",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 5,
+          "fret": 4,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 4,
+          "finger": 4
+        },
+        {
+          "string": 3,
+          "fret": 3,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 2,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "F#sus2",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Sus/F#sus2.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "F#sus2",
+      "fingering": [
+        {
+          "string": 4,
+          "fret": 4,
+          "finger": 4
+        },
+        {
+          "string": 3,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 2,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 1,
+          "fret": 2,
+          "finger": 3
+        }
+      ]
+    },
+    {
+      "label": "F#sus4",
+      "sources": {
+        "INDOOR_labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Sus/F#sus4.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "F#sus4",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 5,
+          "fret": 4,
+          "finger": 2
+        },
+        {
+          "string": 4,
+          "fret": 4,
+          "finger": 3
+        },
+        {
+          "string": 3,
+          "fret": 4,
+          "finger": 4
+        },
+        {
+          "string": 2,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 2,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "F7",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/7/F7.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/7/F7.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/7/F7.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "F7",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 5,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "Fm",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Minor/Fm.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Minor/Fm.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MINOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MINOR/F MINOR.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Fm",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 5,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 3,
+          "finger": 4
+        },
+        {
+          "string": 3,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "Fsus",
+      "sources": {
+        "gambar ss": {
+          "categories": [
+            "SUS"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/SUS/Fsus.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Fsus4",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 5,
+          "fret": 3,
+          "finger": 2
+        },
+        {
+          "string": 4,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 3,
+          "fret": 3,
+          "finger": 4
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "G",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Major/G.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Major"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Major/G.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MAJOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MAJOR/G.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "G",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 3,
+          "finger": 2
+        },
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 3,
+          "finger": 3
+        }
+      ]
+    },
+    {
+      "label": "G#",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Kres"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Kres/G#.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Kres"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Kres/G#.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "#"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/#/G#.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "G#",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 4,
+          "finger": 1
+        },
+        {
+          "string": 5,
+          "fret": 6,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 6,
+          "finger": 4
+        },
+        {
+          "string": 3,
+          "fret": 5,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 4,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 4,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "G#sus2",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Sus/G#sus2.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "G#sus2",
+      "fingering": [
+        {
+          "string": 4,
+          "fret": 6,
+          "finger": 4
+        },
+        {
+          "string": 3,
+          "fret": 3,
+          "finger": 1
+        },
+        {
+          "string": 2,
+          "fret": 4,
+          "finger": 2
+        },
+        {
+          "string": 1,
+          "fret": 4,
+          "finger": 3
+        }
+      ]
+    },
+    {
+      "label": "G7",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/7/G7.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/7/G7.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "7"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/7/G7.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "G7",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 5,
+          "fret": 2,
+          "finger": 2
+        },
+        {
+          "string": 1,
+          "fret": 1,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "Gm",
+      "sources": {
+        "Chord_Labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/Chord_Labeled/Training/Minor/Gm.jpg"
+          ]
+        },
+        "INDOOR_labeled": {
+          "categories": [
+            "Minor"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Minor/Gm.jpg"
+          ]
+        },
+        "gambar ss": {
+          "categories": [
+            "MINOR"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/MINOR/G MINOR.png"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Gm",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 3,
+          "finger": 1
+        },
+        {
+          "string": 5,
+          "fret": 5,
+          "finger": 3
+        },
+        {
+          "string": 4,
+          "fret": 5,
+          "finger": 4
+        },
+        {
+          "string": 3,
+          "fret": 3,
+          "finger": 1
+        },
+        {
+          "string": 2,
+          "fret": 3,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 3,
+          "finger": 1
+        }
+      ]
+    },
+    {
+      "label": "Gsus",
+      "sources": {
+        "gambar ss": {
+          "categories": [
+            "SUS"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/gambar ss/SUS/Gsus.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Gsus4",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 3,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 3,
+          "finger": 3
+        }
+      ]
+    },
+    {
+      "label": "Gsus2",
+      "sources": {
+        "INDOOR_labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Sus/Gsus2.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Gsus2",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 3,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 3,
+          "finger": 3
+        },
+        {
+          "string": 1,
+          "fret": 3,
+          "finger": 4
+        }
+      ]
+    },
+    {
+      "label": "Gsus4",
+      "sources": {
+        "INDOOR_labeled": {
+          "categories": [
+            "Sus"
+          ],
+          "file_count": 1,
+          "files": [
+            "datasets/data teman/INDOOR_labeled/Training/Sus/Gsus4.jpg"
+          ]
+        }
+      },
+      "shape_status": "cataloged",
+      "shape_name": "Gsus4",
+      "fingering": [
+        {
+          "string": 6,
+          "fret": 3,
+          "finger": 2
+        },
+        {
+          "string": 2,
+          "fret": 1,
+          "finger": 1
+        },
+        {
+          "string": 1,
+          "fret": 3,
+          "finger": 3
+        }
+      ]
+    }
+  ]
+}

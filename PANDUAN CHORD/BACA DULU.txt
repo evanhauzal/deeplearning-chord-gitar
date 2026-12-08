@@ -1,0 +1,31 @@
+GuitarVision Webcam v5 untuk Windows
+
+1. Ekstrak seluruh ZIP ke folder baru. Tutup aplikasi lain yang memakai webcam.
+2. Buka Test Webcam.cmd. Pilih salah satu dari 46 label chord dengan slider.
+3. Mulai dengan senar terbuka di area yang ingin dimainkan. Arahkan webcam agar
+   nut (batas senar di sisi kepala gitar) dan fret chord terlihat. Kamu bisa
+   memegang gitar dengan posisi yang nyaman.
+4. Saat bingkai hijau dan titik terlihat, letakkan satu jari di area fret.
+   Seluruh titik disembunyikan saat kamera melihat jari menutupi area itu.
+   Angkat jari sampai senar terlihat lagi. Titik kembali setelah posisi stabil.
+
+Hijau berarti semua titik pada chord pilihan lolos pemeriksaan posisi senar
+dan kawat fret pada gambar. Kuning berarti posisi sedang diperiksa lagi.
+Biru muncul ketika area permainan tertutup jari. Saat bingkai merah, ikuti
+petunjuk di atas gambar. Untuk chord tinggi, sertakan nut sampai fret target.
+Angka besar di samping gitar menunjukkan nomor senar. Ikuti garisnya sampai
+titik berwarna. Label seperti 5-1 menunjukkan telunjuk melintang (barre).
+Jari yang melayang tepat di depan senar juga bisa menutupi senar di webcam.
+
+Jika titik terus tertahan padahal area sudah kosong, tekan C untuk kalibrasi
+dan ikuti urutan klik yang muncul di layar. Tekan A untuk kembali ke mode
+otomatis atau Q untuk keluar.
+
+Paket ini memakai Python 3.11 pada Windows dan model yang disertakan di ZIP.
+Jika versi sebelumnya sudah berjalan, gunakan Python yang sama. Jika Python
+3.11 sudah terpasang tetapi modul belum tersedia, jalankan perintah ini sekali
+dengan Python yang akan dipakai launcher:
+
+python -m pip install opencv-python==5.1.0.95 numpy==2.4.6 onnxruntime==1.32.0
+
+Pemrosesan kamera berlangsung di komputer ini.

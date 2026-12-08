@@ -1,0 +1,116 @@
+Device: cuda; NVIDIA GeForce RTX 3050 Laptop GPU
+Cache audio V2 terverifikasi (1082 klip): C:\Users\HP Victus\Documents\MACHINE LEARNING\PROJECT\TRAINING_REPORTS_V2\audio_features_cache.pt
+Cache audio V2 digunakan: 1082 klip
+Pre-load gambar: 500/3325
+Pre-load gambar: 1000/3325
+Pre-load gambar: 1500/3325
+Pre-load gambar: 2000/3325
+Pre-load gambar: 2500/3325
+Pre-load gambar: 3000/3325
+Gambar dalam RAM: 3325 (477.3 MB)
+Preflight batch=64 untuk ketiga model...
+Batch size bersama: 64
+
+MobileNetV3_AudioCNN: 1.734M params
+MobileNetV3_AudioCNN epoch 01/30 4.1s val_acc=0.5743 val_f1=0.1967 score=0.3477
+MobileNetV3_AudioCNN epoch 02/30 2.3s val_acc=0.7970 val_f1=0.3602 score=0.5349
+MobileNetV3_AudioCNN epoch 03/30 2.6s val_acc=0.8069 val_f1=0.3819 score=0.5519
+MobileNetV3_AudioCNN epoch 04/30 2.2s val_acc=0.7822 val_f1=0.3704 score=0.5351
+MobileNetV3_AudioCNN epoch 05/30 2.0s val_acc=0.7970 val_f1=0.4136 score=0.5670
+MobileNetV3_AudioCNN epoch 06/30 1.9s val_acc=0.7673 val_f1=0.3680 score=0.5277
+MobileNetV3_AudioCNN epoch 07/30 2.0s val_acc=0.8020 val_f1=0.4122 score=0.5681
+MobileNetV3_AudioCNN epoch 08/30 2.0s val_acc=0.7772 val_f1=0.3587 score=0.5261
+MobileNetV3_AudioCNN epoch 09/30 2.0s val_acc=0.8317 val_f1=0.4327 score=0.5923
+MobileNetV3_AudioCNN epoch 10/30 1.9s val_acc=0.7921 val_f1=0.4180 score=0.5676
+MobileNetV3_AudioCNN epoch 11/30 2.3s val_acc=0.8168 val_f1=0.4257 score=0.5821
+MobileNetV3_AudioCNN epoch 12/30 2.2s val_acc=0.8069 val_f1=0.3890 score=0.5562
+MobileNetV3_AudioCNN epoch 13/30 2.1s val_acc=0.7871 val_f1=0.3876 score=0.5474
+MobileNetV3_AudioCNN epoch 14/30 2.1s val_acc=0.8119 val_f1=0.4191 score=0.5762
+MobileNetV3_AudioCNN epoch 15/30 2.2s val_acc=0.8020 val_f1=0.4014 score=0.5617
+MobileNetV3_AudioCNN epoch 16/30 2.3s val_acc=0.8564 val_f1=0.4608 score=0.6190
+MobileNetV3_AudioCNN epoch 17/30 2.6s val_acc=0.7970 val_f1=0.3928 score=0.5545
+MobileNetV3_AudioCNN epoch 18/30 2.2s val_acc=0.8614 val_f1=0.4301 score=0.6026
+MobileNetV3_AudioCNN epoch 19/30 2.2s val_acc=0.8317 val_f1=0.4478 score=0.6014
+MobileNetV3_AudioCNN epoch 20/30 2.3s val_acc=0.8218 val_f1=0.4230 score=0.5825
+MobileNetV3_AudioCNN epoch 21/30 2.2s val_acc=0.8366 val_f1=0.4737 score=0.6189
+MobileNetV3_AudioCNN epoch 22/30 2.4s val_acc=0.8218 val_f1=0.4454 score=0.5959
+MobileNetV3_AudioCNN epoch 23/30 2.3s val_acc=0.8515 val_f1=0.4611 score=0.6172
+MobileNetV3_AudioCNN epoch 24/30 2.1s val_acc=0.8069 val_f1=0.4067 score=0.5668
+MobileNetV3_AudioCNN epoch 25/30 2.2s val_acc=0.8366 val_f1=0.4758 score=0.6201
+MobileNetV3_AudioCNN epoch 26/30 2.1s val_acc=0.8168 val_f1=0.4460 score=0.5943
+MobileNetV3_AudioCNN epoch 27/30 2.1s val_acc=0.8069 val_f1=0.4196 score=0.5745
+MobileNetV3_AudioCNN epoch 28/30 2.2s val_acc=0.8168 val_f1=0.4429 score=0.5925
+MobileNetV3_AudioCNN epoch 29/30 2.4s val_acc=0.8218 val_f1=0.4632 score=0.6066
+MobileNetV3_AudioCNN epoch 30/30 2.5s val_acc=0.8119 val_f1=0.4202 score=0.5769
+
+ResNet18_Symmetric_Multimodal: 22.815M params
+ResNet18_Symmetric_Multimodal epoch 01/30 5.4s val_acc=0.4158 val_f1=0.1238 score=0.2406
+ResNet18_Symmetric_Multimodal epoch 02/30 4.5s val_acc=0.6089 val_f1=0.2303 score=0.3817
+ResNet18_Symmetric_Multimodal epoch 03/30 4.5s val_acc=0.7079 val_f1=0.3032 score=0.4651
+ResNet18_Symmetric_Multimodal epoch 04/30 4.5s val_acc=0.7228 val_f1=0.2997 score=0.4689
+ResNet18_Symmetric_Multimodal epoch 05/30 4.5s val_acc=0.6535 val_f1=0.2592 score=0.4169
+ResNet18_Symmetric_Multimodal epoch 06/30 4.7s val_acc=0.6683 val_f1=0.2531 score=0.4192
+ResNet18_Symmetric_Multimodal epoch 07/30 4.5s val_acc=0.6287 val_f1=0.2397 score=0.3953
+ResNet18_Symmetric_Multimodal epoch 08/30 4.5s val_acc=0.5990 val_f1=0.2300 score=0.3776
+ResNet18_Symmetric_Multimodal epoch 09/30 4.6s val_acc=0.6139 val_f1=0.2377 score=0.3881
+ResNet18_Symmetric_Multimodal epoch 10/30 4.5s val_acc=0.5842 val_f1=0.2196 score=0.3654
+ResNet18_Symmetric_Multimodal epoch 11/30 4.6s val_acc=0.5792 val_f1=0.2237 score=0.3659
+ResNet18_Symmetric_Multimodal epoch 12/30 4.6s val_acc=0.5297 val_f1=0.1977 score=0.3305
+ResNet18_Symmetric_Multimodal epoch 13/30 4.6s val_acc=0.5347 val_f1=0.1902 score=0.3280
+ResNet18_Symmetric_Multimodal epoch 14/30 4.5s val_acc=0.5594 val_f1=0.2109 score=0.3503
+ResNet18_Symmetric_Multimodal epoch 15/30 4.6s val_acc=0.5446 val_f1=0.2027 score=0.3395
+ResNet18_Symmetric_Multimodal epoch 16/30 4.5s val_acc=0.5446 val_f1=0.1988 score=0.3371
+ResNet18_Symmetric_Multimodal epoch 17/30 4.6s val_acc=0.5396 val_f1=0.1974 score=0.3343
+ResNet18_Symmetric_Multimodal epoch 18/30 4.6s val_acc=0.5149 val_f1=0.1875 score=0.3184
+ResNet18_Symmetric_Multimodal epoch 19/30 4.7s val_acc=0.5198 val_f1=0.1891 score=0.3214
+ResNet18_Symmetric_Multimodal epoch 20/30 4.6s val_acc=0.5198 val_f1=0.1911 score=0.3226
+ResNet18_Symmetric_Multimodal epoch 21/30 4.6s val_acc=0.5198 val_f1=0.1915 score=0.3228
+ResNet18_Symmetric_Multimodal epoch 22/30 4.5s val_acc=0.5248 val_f1=0.1929 score=0.3256
+ResNet18_Symmetric_Multimodal epoch 23/30 4.6s val_acc=0.5149 val_f1=0.1858 score=0.3174
+ResNet18_Symmetric_Multimodal epoch 24/30 4.6s val_acc=0.5198 val_f1=0.1859 score=0.3195
+ResNet18_Symmetric_Multimodal epoch 25/30 4.7s val_acc=0.5099 val_f1=0.1847 score=0.3148
+ResNet18_Symmetric_Multimodal epoch 26/30 4.6s val_acc=0.5149 val_f1=0.1859 score=0.3175
+ResNet18_Symmetric_Multimodal epoch 27/30 4.7s val_acc=0.5149 val_f1=0.1860 score=0.3175
+ResNet18_Symmetric_Multimodal epoch 28/30 4.6s val_acc=0.5198 val_f1=0.1877 score=0.3205
+ResNet18_Symmetric_Multimodal epoch 29/30 4.6s val_acc=0.5198 val_f1=0.1880 score=0.3207
+ResNet18_Symmetric_Multimodal epoch 30/30 4.7s val_acc=0.5149 val_f1=0.1864 score=0.3178
+
+EfficientNetB0_GatedAttention_Multimodal: 5.126M params
+EfficientNetB0_GatedAttention_Multimodal epoch 01/30 11.1s val_acc=0.5297 val_f1=0.1719 score=0.3150
+EfficientNetB0_GatedAttention_Multimodal epoch 02/30 5.3s val_acc=0.6386 val_f1=0.2263 score=0.3912
+EfficientNetB0_GatedAttention_Multimodal epoch 03/30 5.3s val_acc=0.7129 val_f1=0.3043 score=0.4677
+EfficientNetB0_GatedAttention_Multimodal epoch 04/30 5.3s val_acc=0.7178 val_f1=0.3128 score=0.4748
+EfficientNetB0_GatedAttention_Multimodal epoch 05/30 5.3s val_acc=0.7178 val_f1=0.3288 score=0.4844
+EfficientNetB0_GatedAttention_Multimodal epoch 06/30 5.4s val_acc=0.7079 val_f1=0.2912 score=0.4579
+EfficientNetB0_GatedAttention_Multimodal epoch 07/30 5.3s val_acc=0.7079 val_f1=0.3115 score=0.4701
+EfficientNetB0_GatedAttention_Multimodal epoch 08/30 5.3s val_acc=0.7079 val_f1=0.3057 score=0.4666
+EfficientNetB0_GatedAttention_Multimodal epoch 09/30 5.2s val_acc=0.7079 val_f1=0.3056 score=0.4666
+EfficientNetB0_GatedAttention_Multimodal epoch 10/30 5.3s val_acc=0.7426 val_f1=0.3382 score=0.4999
+EfficientNetB0_GatedAttention_Multimodal epoch 11/30 5.3s val_acc=0.7277 val_f1=0.3282 score=0.4880
+EfficientNetB0_GatedAttention_Multimodal epoch 12/30 5.3s val_acc=0.7030 val_f1=0.3239 score=0.4755
+EfficientNetB0_GatedAttention_Multimodal epoch 13/30 5.2s val_acc=0.7277 val_f1=0.3345 score=0.4918
+EfficientNetB0_GatedAttention_Multimodal epoch 14/30 5.2s val_acc=0.7228 val_f1=0.3248 score=0.4840
+EfficientNetB0_GatedAttention_Multimodal epoch 15/30 5.2s val_acc=0.7129 val_f1=0.2984 score=0.4642
+EfficientNetB0_GatedAttention_Multimodal epoch 16/30 5.2s val_acc=0.7030 val_f1=0.2915 score=0.4561
+EfficientNetB0_GatedAttention_Multimodal epoch 17/30 5.3s val_acc=0.7228 val_f1=0.3229 score=0.4828
+EfficientNetB0_GatedAttention_Multimodal epoch 18/30 5.2s val_acc=0.7030 val_f1=0.3067 score=0.4652
+EfficientNetB0_GatedAttention_Multimodal epoch 19/30 5.2s val_acc=0.7129 val_f1=0.3176 score=0.4757
+EfficientNetB0_GatedAttention_Multimodal epoch 20/30 5.2s val_acc=0.7030 val_f1=0.3052 score=0.4643
+EfficientNetB0_GatedAttention_Multimodal epoch 21/30 5.2s val_acc=0.7030 val_f1=0.3083 score=0.4662
+EfficientNetB0_GatedAttention_Multimodal epoch 22/30 5.2s val_acc=0.6980 val_f1=0.3074 score=0.4637
+EfficientNetB0_GatedAttention_Multimodal epoch 23/30 5.3s val_acc=0.6733 val_f1=0.2949 score=0.4462
+EfficientNetB0_GatedAttention_Multimodal epoch 24/30 5.4s val_acc=0.6683 val_f1=0.2816 score=0.4363
+EfficientNetB0_GatedAttention_Multimodal epoch 25/30 5.3s val_acc=0.6535 val_f1=0.2788 score=0.4287
+EfficientNetB0_GatedAttention_Multimodal epoch 26/30 5.2s val_acc=0.6733 val_f1=0.2888 score=0.4426
+EfficientNetB0_GatedAttention_Multimodal epoch 27/30 5.2s val_acc=0.6683 val_f1=0.2883 score=0.4403
+EfficientNetB0_GatedAttention_Multimodal epoch 28/30 5.2s val_acc=0.6733 val_f1=0.2921 score=0.4446
+EfficientNetB0_GatedAttention_Multimodal epoch 29/30 5.2s val_acc=0.6535 val_f1=0.2783 score=0.4284
+EfficientNetB0_GatedAttention_Multimodal epoch 30/30 5.3s val_acc=0.6683 val_f1=0.2835 score=0.4374
+
+| Model Name | Literature Reference | Total Params (M) | Training Time (s) | Inference Latency (ms/sample) | Test Top-1 Acc (%) | Test Top-3 Acc (%) | Test Macro F1 | 5-Category Acc (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MobileNetV3_AudioCNN | Howard et al. (2019), Searching for MobileNetV3 | 1.734 | 68.01 | 11.348 | 86.54 | 95.19 | 0.4965 | 87.98 |
+| ResNet18_Symmetric_Multimodal | He et al. (2016), Deep Residual Learning for Image Recognition | 22.815 | 138.43 | 7.05 | 69.23 | 81.25 | 0.3112 | 79.81 |
+| EfficientNetB0_GatedAttention_Multimodal | Tan & Le (2019), EfficientNet; Arevalo et al. (2017), Gated Multimodal Units | 5.126 | 163.8 | 15.212 | 69.23 | 85.58 | 0.2998 | 79.81 |
+Pemenang berdasarkan validation score: MobileNetV3_AudioCNN
+Artefak: C:\Users\HP Victus\Documents\MACHINE LEARNING\PROJECT\BENCHMARK_3_MODELS
