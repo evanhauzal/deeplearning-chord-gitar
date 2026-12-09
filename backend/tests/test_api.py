@@ -38,6 +38,19 @@ def test_strings_and_tuner_endpoint():
     assert client.post('/api/tuner/analyze', json={'audio': pcm(audio), 'sample_rate': sr, 'string': 'invalid'}).status_code == 422
 
 
+def test_tuner_frequency_is_independent_from_selected_string():
+    sr = 16000
+    time = np.arange(round(1.5 * sr)) / sr
+    audio = 0.7 * np.sin(2 * np.pi * 82.41 * time)
+    frequencies = []
+    for string in ('E2', 'E4'):
+        result = client.post('/api/tuner/analyze', json={
+            'audio': pcm(audio), 'sample_rate': sr, 'string': string}).json()
+        frequencies.append(result['frequency_hz'])
+    assert abs(frequencies[0] - frequencies[1]) < 0.1
+    assert abs(frequencies[0] - 82.41) < 1.0
+
+
 def test_inference_endpoints_validation_and_silence():
     from PIL import Image
     import io

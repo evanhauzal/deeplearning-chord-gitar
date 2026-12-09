@@ -24,6 +24,10 @@ STRINGS = {
     "E4": 329.63,
 }
 STRING_ORDER = ("E2", "A2", "D3", "G3", "B3", "E4")
+# Estimasi nada harus independen dari tombol target yang dipilih. Rentang ini
+# mencakup seluruh senar kosong gitar standar beserta toleransi stem yang lebar.
+GUITAR_FMIN = 55.0
+GUITAR_FMAX = 440.0
 
 
 @dataclass(frozen=True)
@@ -121,21 +125,26 @@ def cek_stem(
     target = STRINGS[senar]
     f0, voiced_flag, _ = librosa.pyin(
         y,
-        fmin=target * 0.7,
-        fmax=target * 1.4,
+        fmin=GUITAR_FMIN,
+        fmax=GUITAR_FMAX,
         sr=sr,
-        frame_length=2048,
+        frame_length=4096,
         hop_length=256,
     )
 
     if f0 is None or voiced_flag is None:
         return None
 
-    valid = voiced_flag & np.isfinite(f0)
+    # pYIN provides robust voiced/unvoiced decisions, while YIN's continuous
+    # parabolic estimate avoids tying the reported frequency to a target-aligned
+    # pYIN pitch bin. Both use the exact same target-independent search range.
+    precise = librosa.yin(y, fmin=GUITAR_FMIN, fmax=GUITAR_FMAX, sr=sr,
+                          frame_length=4096, hop_length=256)
+    valid = voiced_flag & np.isfinite(f0) & np.isfinite(precise)
     if not np.any(valid):
         return None
 
-    f_median = float(np.median(f0[valid]))
+    f_median = float(np.median(precise[valid]))
     c = cent(f_median, target)
     status, pesan = arahan_dari_cent(c, tol)
     voiced_ratio = float(np.mean(valid))

@@ -25,3 +25,13 @@ def test_synthetic_all_strings_offsets():
             expected = "rendah" if off < -tol else "tinggi" if off > tol else "pas"
             assert result.status == expected, (senar, off, result)
             assert abs(result.selisih_cent - off) <= 3.0, (senar, off, result)
+
+
+def test_measured_frequency_does_not_depend_on_selected_target():
+    audio = nada(82.41)
+    measured = [cek_stem(audio, selected) for selected in STRINGS]
+    assert all(result is not None for result in measured)
+    assert max(result.frekuensi_hz for result in measured) - min(
+        result.frekuensi_hz for result in measured) < 0.1
+    assert all(abs(result.frekuensi_hz - 82.41) < 1.0 for result in measured)
+    assert measured[-1].selisih_cent < -2300  # E2 yang diuji terhadap target E4
