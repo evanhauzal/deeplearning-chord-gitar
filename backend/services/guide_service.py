@@ -1,6 +1,8 @@
-"""Panduan kamera web yang memakai detektor, geometri, dan tracker PANDUAN CHORD."""
+"""Panduan kamera web yang memakai OverlayV2 (YOLO-Pose + taper homography) dan fallback manual."""
 from __future__ import annotations
 
+from dataclasses import replace
+import json
 import sys
 import threading
 from pathlib import Path
@@ -12,29 +14,61 @@ from PIL import Image
 
 from backend.services.fret_service import ROOT, chord
 
-# Modul sumber saling mengimpor dari direktorinya sendiri. Model dan kode asli
-# tetap berada di PANDUAN CHORD; service ini hanya menjadi adapter untuk web.
 SOURCE = ROOT / "PANDUAN CHORD" / "scripts" / "benchmark_overlay"
-MODEL = ROOT / "PANDUAN CHORD" / "outputs" / "guifir_benchmark" / "runtime" / "guifir_eval.onnx"
-if str(SOURCE) not in sys.path:
-    sys.path.insert(0, str(SOURCE))
+V2_SOURCE = ROOT / "PANDUAN CHORD" / "scripts" / "v2"
+V2_CONFIG = ROOT / "PANDUAN CHORD" / "outputs" / "v2_scientific" / "phase2" / "best_v2_config.json"
+V2_TUNING = ROOT / "PANDUAN CHORD" / "outputs" / "v2_scientific" / "phase4" / "tuning_results.json"
+V2_DEFAULT_PT = (ROOT / "PANDUAN CHORD" / "outputs" / "v2_scientific" / "phase4"
+                 / "runs_stage_b" / "full_s_adamw_base" / "weights" / "best.pt")
+MODEL_ONNX = ROOT / "PANDUAN CHORD" / "outputs" / "guifir_benchmark" / "runtime" / "guifir_eval.onnx"
 
-from auto_chord_overlay import AutoOverlay, load_detector  # noqa: E402
-from calibrated_overlay import UNIT_CORNERS, calibrated_marks, calibration_transform  # noqa: E402
-from camera_guidance import framing_issue  # noqa: E402
-from fret_geometry import WireMotion, inspect_targets, measured_wires  # noqa: E402
+for path in (str(SOURCE), str(V2_SOURCE)):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+from auto_chord_overlay import AutoOverlay, FretLine, YoloPoseDetector, compatible, load_detector  # noqa: E402
+from calibrated_overlay import (FretTouchDetector, UNIT_CORNERS,  # noqa: E402
+                                calibrated_marks, calibration_transform)
+from camera_guidance import CameraReadiness, framing_issue  # noqa: E402
+from overlay_v2 import OverlayV2, V2Config, marks_for_grid_v2  # noqa: E402
 from perspective_tracker import PerspectiveTracker  # noqa: E402
-from playing_area import PlayingAreaGuard  # noqa: E402
+
+
+def load_v2_bundle() -> tuple[Path, V2Config, int]:
+    """Muat bobot terbaik dan konfigurasi Pareto OverlayV2 yang terkunci."""
+    cfg_data = json.loads(V2_CONFIG.read_text(encoding="utf-8")) if V2_CONFIG.is_file() else {}
+    params = cfg_data.get("params") or {}
+    cfg = V2Config(name=cfg_data.get("name", "v2_all_de2_r4"), **params)
+    pt_path = V2_DEFAULT_PT
+    imgsz = 640
+    if V2_TUNING.is_file():
+        tuning = json.loads(V2_TUNING.read_text(encoding="utf-8"))
+        selected = tuning.get("selected_final_model") or {}
+        if selected.get("best_pt"):
+            candidate = ROOT / "PANDUAN CHORD" / selected["best_pt"]
+            if candidate.is_file():
+                pt_path = candidate
+        imgsz = int(selected.get("imgsz") or (960 if "960" in selected.get("name", "") else 640))
+    return pt_path, cfg, imgsz
+
+
+class _TouchGuard:
+    """Adapter ringan FretTouchDetector v2 dengan reset() kompatibel sesi web."""
+
+    def __init__(self, enter_frames=1, exit_frames=3):
+        self.enter_frames = enter_frames
+        self.exit_frames = exit_frames
+        self._detector = FretTouchDetector(enter_frames=enter_frames, exit_frames=exit_frames)
+
+    def reset(self):
+        self._detector = FretTouchDetector(enter_frames=self.enter_frames, exit_frames=self.exit_frames)
+
+    def update(self, frame, corners, fingering, _now=None):
+        return bool(self._detector.update(frame, corners, fingering))
 
 
 class _WebFrameBridge:
-    """Sequential optical flow for the wider gaps between browser frames.
-
-    The source tracker intentionally verifies against calibration/keyframes. This
-    lightweight bridge only accepts a constrained similarity transform, so a
-    small translation or zoom can reach the next verified frame without keeping
-    a flipped/collapsed grid alive.
-    """
+    """Optical flow sekuensial untuk menjembatani jeda antarframe browser."""
 
     def __init__(self):
         self.gray = None
@@ -96,10 +130,11 @@ class _WebFrameBridge:
 
 
 class _SharedPoseDetector:
-    """Satu ONNX session per proses; inferensi diserialkan agar aman antartab."""
+    """Satu instance detektor YOLO-Pose v2 (.pt) atau fallback ONNX per proses."""
 
     _detector = None
     _error = None
+    _last_debug: dict = {}
     _load_lock = threading.Lock()
     _infer_lock = threading.Lock()
 
@@ -109,9 +144,19 @@ class _SharedPoseDetector:
             with cls._load_lock:
                 if cls._detector is None and cls._error is None:
                     try:
-                        if not MODEL.is_file():
-                            raise FileNotFoundError(f"Model tidak ditemukan: {MODEL}")
-                        cls._detector = load_detector(MODEL)
+                        pt_path, _, imgsz = load_v2_bundle()
+                        if pt_path.is_file():
+                            try:
+                                cls._detector = YoloPoseDetector(pt_path, imgsz=imgsz)
+                                cls._last_debug = {"provider": f"YOLO Pose v2 ({cls._detector.device})", "imgsz": imgsz}
+                                return cls._detector
+                            except ImportError:
+                                pass
+                        if MODEL_ONNX.is_file():
+                            cls._detector = load_detector(MODEL_ONNX)
+                            cls._last_debug = dict(getattr(cls._detector, "last_debug", {}) or {"provider": "ONNX"})
+                            return cls._detector
+                        raise FileNotFoundError(f"Model v2 (.pt) atau ONNX tidak ditemukan: {pt_path}")
                     except (ImportError, OSError, RuntimeError, ValueError) as exc:
                         cls._error = str(exc)
         return cls._detector
@@ -123,44 +168,154 @@ class _SharedPoseDetector:
     @classmethod
     def diagnostics(cls):
         detector = cls._detector
-        return dict(getattr(detector, "last_debug", {}) or {})
+        if detector is not None and hasattr(detector, "last_debug"):
+            return dict(detector.last_debug or {})
+        return dict(cls._last_debug)
 
     def __call__(self, frame):
         detector = self.get()
         if detector is None:
             raise RuntimeError(self.error() or "Detektor nut/fret tidak tersedia")
         with self._infer_lock:
-            return detector(frame)
+            nuts, frets = detector(frame)
+            if hasattr(detector, "last_debug"):
+                type(self)._last_debug = dict(detector.last_debug or {})
+            else:
+                type(self)._last_debug = {
+                    "provider": f"YOLO Pose v2 ({getattr(detector, 'device', 'cpu')})",
+                    "imgsz": getattr(detector, "imgsz", 640),
+                    "raw_nut": len(nuts),
+                    "raw_fret": len(frets),
+                    "nut": len(nuts),
+                    "fret": len(frets),
+                }
+            return nuts, frets
+
+
+def _filter_false_nuts(nuts, frets):
+    """Buang kandidat nut yang memiliki fret kuat di belakangnya (salah klasifikasi fret sebagai nut)."""
+    if not nuts or not frets:
+        return nuts
+    centers = np.array([f.center for f in frets], dtype=np.float32)
+    kept = []
+    for nut in nuts:
+        w = float(nut.width)
+        if w < 8.0:
+            continue
+        across = nut.across / w
+        normal = np.array([across[1], -across[0]], dtype=np.float32)
+        offsets = centers - nut.center
+        rough = offsets @ normal
+        span = np.array([f.width for f in frets], dtype=np.float32) / w
+        aligned = np.array([abs(float(f.across @ across)) / max(float(f.width), 1e-6) for f in frets]) > 0.72
+        valid = aligned & (span > 0.50) & (span < 2.65)
+        pos_cands = np.flatnonzero(valid & (rough > 0.15 * w))
+        neg_cands = np.flatnonzero(valid & (rough < -0.15 * w))
+        if len(pos_cands) < 3 and len(neg_cands) < 3:
+            kept.append(nut)
+            continue
+        fret_sign = 1.0 if len(pos_cands) >= len(neg_cands) else -1.0
+        fwd = np.flatnonzero(valid & (fret_sign * rough > 0.15 * w))
+        if len(fwd) < 3:
+            kept.append(nut)
+            continue
+        dirs = offsets[fwd] / np.maximum(np.linalg.norm(offsets[fwd], axis=1, keepdims=True), 1e-6)
+        axis = np.median(dirs, axis=0)
+        norm = float(np.linalg.norm(axis))
+        if norm < 1e-6:
+            kept.append(nut)
+            continue
+        axis = axis / norm
+        along = offsets @ axis
+        lateral = np.abs(offsets @ np.array([-axis[1], axis[0]], dtype=np.float32))
+        corridor = valid & (lateral < (0.30 * w + 0.08 * np.abs(along)))
+        behind_idx = np.flatnonzero(corridor & (along < -0.35 * w) & (along > -3.2 * w))
+        # Di atas nut seharusnya hanya ada headstock, bukan kawat fret yang jelas.
+        strong_behind = sum(1 for i in behind_idx if float(frets[int(i)].score) >= 0.35)
+        if strong_behind >= 1 or len(behind_idx) >= 2:
+            continue
+        kept.append(nut)
+    return kept
+
+
+class _WebSafeDetector:
+    """Membungkus detektor dengan filter anti-halu nut dan fallback rotasi untuk leher miring."""
+
+    def __init__(self, base_detector):
+        self.base = base_detector
+        self.preferred_angle = None
+
+    @staticmethod
+    def _rotated_detect(detector, frame, angle):
+        h, w = frame.shape[:2]
+        center = ((w - 1) / 2.0, (h - 1) / 2.0)
+        matrix = cv2.getRotationMatrix2D(center, angle, 1.0)
+        inv = cv2.invertAffineTransform(matrix)
+        rotated = cv2.warpAffine(frame, matrix, (w, h), flags=cv2.INTER_LINEAR,
+                                 borderMode=cv2.BORDER_CONSTANT, borderValue=(114, 114, 114))
+        nuts, frets = detector(rotated)
+        def unmap(lines):
+            return [FretLine(cv2.transform(l.points.reshape(1, -1, 2), inv)[0], l.score) for l in lines]
+        return unmap(nuts), unmap(frets)
+
+    def __call__(self, frame):
+        nuts, frets = self.base(frame)
+        nuts = _filter_false_nuts(nuts, frets)
+        if nuts and len(frets) >= 4:
+            return nuts, frets
+        # Rotasi hanya pada frame kamera penuh (bukan sub-crop kecil dari crop_refine).
+        if min(frame.shape[:2]) >= 240:
+            angles = ([self.preferred_angle] if self.preferred_angle in (-26, 26) else []) + [
+                a for a in (-26, 26) if a != self.preferred_angle
+            ]
+            best = (nuts, frets)
+            for angle in angles:
+                rn, rf = self._rotated_detect(self.base, frame, angle)
+                rn = _filter_false_nuts(rn, rf)
+                if rn and len(rf) >= 4:
+                    self.preferred_angle = angle
+                    return rn, rf
+                if len(rf) > len(best[1]):
+                    best = (rn, rf)
+            return best
+        return nuts, frets
 
 
 class GuideSession:
-    """Kalibrasi, deteksi ulang, dan tracker dipisahkan untuk setiap tab browser."""
+    """Pelacakan OverlayV2 (otomatis) dan kalibrasi manual 4 titik, terisolasi per tab."""
 
-    def __init__(self, *, automatic=True, detector=None, hand_guard=True):
+    def __init__(self, *, automatic=True, detector=None, hand_guard=True, hide_on_touch=True):
         self.automatic_enabled = automatic
+        self._owns_shared_detector = (detector is None and automatic)
         self.detector = (None if detector is False else detector
                          if detector is not None else (_SharedPoseDetector() if automatic else None))
         self.hand_guard_enabled = hand_guard
+        self.hide_on_touch = hide_on_touch
         self.hand_guard = None
         self.hand_guard_error = None
         self.auto = None
         self.manual = None
         self.mode = "auto" if automatic else "manual"
         self.frame = 0
-        self.observation = None
-        self.wire_motion = None
-        self.observed_at = -1.0
         self.bridge = _WebFrameBridge()
+        self.readiness = CameraReadiness()
         self.last_grid = None
         self.last_grid_at = -1.0
         self.last_points = None
+        self.last_tau = 0.0
+        self._pending_grid = None
+        try:
+            _, cfg, _ = load_v2_bundle()
+            # Webcam 480p rentan salah tebak indeks tanpa nut; wajibkan nut terverifikasi.
+            self.v2_cfg = replace(cfg, nutless_fallback=False)
+        except Exception:
+            self.v2_cfg = V2Config(name="v2_all_de2_r4", nutless_fallback=False, detect_every=2, refresh_every=4)
 
     def _new_auto(self):
         if self.detector is None:
             return None
-        # Deteksi lebih sering daripada desktop karena browser mengirim frame
-        # lebih sedikit; tracker tetap menangani frame di antaranya.
-        return AutoOverlay(self.detector, detect_every=4, refresh_every=16)
+        wrapped = _WebSafeDetector(self.detector) if self._owns_shared_detector else self.detector
+        return OverlayV2(wrapped, cfg=self.v2_cfg)
 
     def _set_mode(self, mode):
         if mode not in {"auto", "manual"}:
@@ -174,26 +329,21 @@ class GuideSession:
             self._reset_guard()
 
     def _reset_guard(self):
-        self.observation = None
-        self.wire_motion = None
-        self.observed_at = -1.0
         self.bridge.reset()
+        self.readiness = CameraReadiness()
         self.last_grid = None
         self.last_grid_at = -1.0
         self.last_points = None
-        if self.hand_guard is not None:
+        self.last_tau = 0.0
+        self._pending_grid = None
+        if self.hand_guard is not None and hasattr(self.hand_guard, "reset"):
             self.hand_guard.reset()
 
     def _guard(self):
         if not self.hand_guard_enabled or self.hand_guard_error is not None:
             return None
         if self.hand_guard is None:
-            try:
-                self.hand_guard = PlayingAreaGuard()
-            except (ImportError, OSError, RuntimeError, cv2.error) as exc:
-                # Panduan tetap berfungsi jika model tangan tidak dapat dimuat.
-                self.hand_guard_error = str(exc)
-                return None
+            self.hand_guard = _TouchGuard(enter_frames=1, exit_frames=3)
         return self.hand_guard
 
     @staticmethod
@@ -209,7 +359,6 @@ class GuideSession:
     def _manual_grid(self, frame, corners):
         height, width = frame.shape[:2]
         if corners is not None:
-            # Kalibrasi baru yang invalid tidak boleh mempertahankan posisi lama.
             self.manual = None
             self._reset_guard()
             points = np.asarray(corners, dtype=np.float32)
@@ -222,147 +371,157 @@ class GuideSession:
                 self.manual = PerspectiveTracker(frame, points, allow_single_anchor=True,
                                                  single_anchor_grace=12)
             except ValueError as exc:
-                return None, str(exc) + " Klik Kalibrasi Ulang."
-            return points, "Kalibrasi manual aktif; titik mengikuti leher gitar."
+                return None, str(exc) + " Klik Kalibrasi Ulang.", 0.0
+            return points, "Kalibrasi manual aktif; titik mengikuti leher gitar.", 0.0
         if self.manual is None:
-            return None, "Klik Kalibrasi 4 Titik, atau kembali ke Mode Otomatis."
+            return None, "Klik Kalibrasi 4 Titik, atau kembali ke Mode Otomatis.", 0.0
         grid = self.manual.update(frame)
         if grid is None:
-            # Jangan hapus tracker: reference frame dapat menemukan gitar kembali
-            # pada frame berikutnya, sama seperti program desktop asli.
-            return None, "Pelacakan sementara hilang. Kembalikan gitar ke posisi terakhir atau kalibrasi ulang."
-        return grid, "Kalibrasi manual aktif; titik mengikuti leher gitar."
+            return None, "Pelacakan sementara hilang. Kembalikan gitar ke posisi terakhir atau kalibrasi ulang.", 0.0
+        return grid, "Kalibrasi manual aktif; titik mengikuti leher gitar.", 0.0
 
-    def _automatic_grid(self, frame):
+    def _automatic_grid(self, frame, fingering):
         if self.auto is None:
             try:
                 self.auto = self._new_auto()
             except RuntimeError as exc:
-                return None, f"Deteksi otomatis tidak tersedia: {exc}. Gunakan Kalibrasi 4 Titik."
+                return None, f"Deteksi otomatis tidak tersedia: {exc}. Gunakan Kalibrasi 4 Titik.", 0.0
         if self.auto is None:
             error = _SharedPoseDetector.error()
             detail = f": {error}" if error else ""
-            return None, f"Deteksi otomatis tidak tersedia{detail}. Gunakan Kalibrasi 4 Titik."
+            return None, f"Deteksi otomatis tidak tersedia{detail}. Gunakan Kalibrasi 4 Titik.", 0.0
         try:
-            grid, status = self.auto.update_grid(frame)
-            if grid is None:
-                debug = _SharedPoseDetector.diagnostics()
-                nuts, frets = debug.get("nut"), debug.get("fret")
-                raw_nuts, raw_frets = debug.get("raw_nut"), debug.get("raw_fret")
-                if nuts == 0 and frets == 0:
-                    if raw_nuts or raw_frets:
-                        status = (f"YOLO melihat {raw_nuts or 0} kandidat nut dan {raw_frets or 0} fret, "
-                                  "tetapi keypoint belum cukup jelas. Dekatkan nut dan kurangi pantulan cahaya.")
-                    else:
-                        status = "YOLO belum melihat nut/fret. Dekatkan leher gitar dan tampilkan nut sampai fret keempat."
-                elif nuts is not None and frets is not None:
-                    status = (f"YOLO mendeteksi {nuts} nut dan {frets} fret; belum cukup konsisten "
-                              "untuk membentuk grid. Tahan gitar sebentar.")
-            return grid, status
+            if hasattr(self.auto, "update_grid"):
+                grid, status = self.auto.update_grid(frame)
+                return grid, status, 0.0
+            self.auto.fingering = fingering
+            _, grid = self.auto.update(frame)
+            tau = float(getattr(self.auto, "tau", 0.0))
+            reason = getattr(self.auto, "last_reason", "")
+            if grid is not None:
+                if self._owns_shared_detector and self.last_grid is None:
+                    # Hindari salah kunci sesaat: butuh 2 frame konsisten saat baru mengunci.
+                    if self._pending_grid is None or not compatible(self._pending_grid, grid):
+                        self._pending_grid = np.asarray(grid, dtype=np.float32).copy()
+                        return None, "Memverifikasi posisi nut dan fret (tahan gitar sebentar)…", tau
+                    self._pending_grid = None
+                if reason == "ok_nutless":
+                    return grid, "Panduan v2 aktif (pelacakan fret tanpa nut).", tau
+                return grid, "Panduan v2 aktif (YOLO Pose + taper homography).", tau
+            self._pending_grid = None
+            debug = _SharedPoseDetector.diagnostics()
+            nuts, frets = debug.get("nut"), debug.get("fret")
+            if nuts == 0 and frets == 0:
+                status = "YOLO v2 belum melihat nut/fret. Pastikan nut + sedikit headstock masuk frame dan tambah cahaya."
+            elif nuts == 0:
+                status = "Nut belum terlihat jelas. Pastikan nut putih + sedikit headstock masuk frame, atau gunakan Kalibrasi 4 Titik."
+            elif frets is not None and frets < 4:
+                status = f"YOLO v2 melihat {nuts or 0} nut dan {frets} fret; tampilkan minimal 4 kawat fret."
+            else:
+                status = "Menunggu posisi fretboard stabil untuk mengunci overlay v2."
+            return None, status, tau
         except RuntimeError as exc:
-            # onnxruntime belum terpasang/model gagal dibuka: manual tetap tersedia.
             self.auto = None
             self.detector = None
-            return None, f"Deteksi otomatis tidak tersedia: {exc}. Gunakan Kalibrasi 4 Titik."
+            return None, f"Deteksi otomatis tidak tersedia: {exc}. Gunakan Kalibrasi 4 Titik.", 0.0
 
-    def process(self, image: Image.Image, label: str, corners=None, mode="auto") -> dict:
+    def process(self, image: Image.Image, label: str, corners=None, mode="auto",
+                hide_on_touch: bool | None = None) -> dict:
         started = perf_counter()
         shape = chord(label)
         frame = self._frame(image)
         height, width = frame.shape[:2]
         self.frame += 1
+        should_hide = self.hide_on_touch if hide_on_touch is None else bool(hide_on_touch)
 
         if corners is not None:
             mode = "manual"
         self._set_mode(mode)
+        fingering = self._fingering(shape)
         bridged = self.bridge.predict(frame) if corners is None else None
         tracking_started = perf_counter()
         if self.mode == "auto":
-            grid, status = self._automatic_grid(frame)
+            grid, status, tau = self._automatic_grid(frame, fingering)
         else:
-            grid, status = self._manual_grid(frame, corners)
+            grid, status, tau = self._manual_grid(frame, corners)
         tracking_ms = (perf_counter() - tracking_started) * 1000
+
         recovery = False
         if grid is None:
-            # A browser frame can be much farther apart than camera frames in the
-            # desktop loop. Use sequential motion only for a short, textured gap.
             if bridged is not None:
                 grid = bridged
+                tau = self.last_tau
                 recovery = True
-                status = "Mengikuti gerakan antarfame sambil memulihkan verifikasi."
+                status = "Mengikuti gerakan antarframe sambil memulihkan verifikasi."
             elif (self.last_grid is not None and monotonic() - self.last_grid_at <= 0.32
                   and np.std(frame) >= 8.0):
                 grid = self.last_grid.copy()
+                tau = self.last_tau
                 recovery = True
                 status = "Panduan ditahan singkat sambil mencari posisi kembali."
             else:
-                return self._waiting(label, status, started=started, tracking_ms=tracking_ms,
-                                     reason="tracking_lost")
+                level, hint = self.readiness.update(monotonic(), status)
+                return self._waiting(label, hint or status, started=started, tracking_ms=tracking_ms,
+                                     reason="tracking_lost", readiness=level)
 
         self.bridge.commit(frame, grid)
+        self.last_tau = tau
 
-        fingering = self._fingering(shape)
-        marks = calibrated_marks(cv2.getPerspectiveTransform(UNIT_CORNERS, np.float32(grid)), fingering)
+        if self.mode == "auto":
+            marks = marks_for_grid_v2(grid, fingering, tau=tau, direct_taper=True)
+        else:
+            marks = calibrated_marks(cv2.getPerspectiveTransform(UNIT_CORNERS, np.float32(grid)), fingering)
         issue = framing_issue(frame.shape, grid, marks)
         if issue is not None:
-            return self._waiting(label, issue, started=started, tracking_ms=tracking_ms,
-                                 reason="unsafe_framing")
-
-        verification = "geometry"
-        if self.mode == "auto":
-            # Jalur desktop memverifikasi kawat fret dan enam senar pada piksel,
-            # bukan hanya mempercayai quadrilateral hasil detektor.
-            now = monotonic()
-            fresh = self.auto.evidence if self.auto is not None else None
-            measured_grid = grid
-            if fresh is not None:
-                if fresh.lines is None:
-                    self.observation = None
-                else:
-                    self.observation = measured_wires(
-                        grid, *fresh.lines, anchor=fresh.anchor,
-                        corroborated=fresh.corroborated and fresh.corners is not None,
-                    )
-                    self.observed_at = now
-                    self.wire_motion = WireMotion(frame, grid, self.observation)
-            if now - self.observed_at > 0.75:
-                self.observation = None
-            if fresh is None and self.observation is not None and self.wire_motion is not None:
-                measured_grid = self.wire_motion.follow(
-                    frame, grid, max((fret for _, fret, _ in fingering), default=4))
-            inspected, issue = inspect_targets(frame, measured_grid, self.observation, fingering)
-            if inspected is not None:
-                marks = inspected
-                verification = "pixel"
-            # A non-null automatic grid has already passed AutoOverlay's
-            # two-frame compatibility check. It remains useful even when the
-            # source keyframe tracker could not initialize; the web frame bridge
-            # can carry it until the next detector re-lock.
+            level, hint = self.readiness.update(monotonic(), issue)
+            return self._waiting(label, hint or issue, started=started, tracking_ms=tracking_ms,
+                                 reason="unsafe_framing", readiness=level)
 
         guard_started = perf_counter()
-        # Manual calibration is an explicit trusted grid. Surface/hand changes
-        # must not make its teaching markers disappear; framing and geometric
-        # validation above still reject unsafe positions.
+        touching = False
         guard = self._guard() if self.mode == "auto" else None
-        if guard is not None and guard.update(frame, grid, fingering, monotonic()):
-            return self._waiting(
-                label, "Area fret tertutup atau belum stabil. Angkat tangan sebentar agar panduan muncul.",
-                started=started, tracking_ms=tracking_ms,
-                guard_ms=(perf_counter() - guard_started) * 1000, reason="playing_area_blocked")
+        if guard is not None:
+            touching = bool(guard.update(frame, grid, fingering, monotonic()))
+        level, hint = self.readiness.update(monotonic(), None, touching=touching)
 
-        source = "YOLO Pose + optical flow" if self.mode == "auto" else "kalibrasi manual + optical flow"
+        norm_corners = (np.asarray(grid) / (width, height)).tolist()
+        if touching and should_hide:
+            return self._waiting(
+                label,
+                "Jari menyentuh fret — panduan disembunyikan sementara.",
+                started=started,
+                tracking_ms=tracking_ms,
+                guard_ms=(perf_counter() - guard_started) * 1000,
+                reason="playing_area_blocked",
+                readiness=level,
+                touching=True,
+                corners=norm_corners,
+            )
+
         if recovery:
             active_status = status
-        elif self.mode == "auto" and verification == "geometry":
-            active_status = "Panduan aktif; YOLO terkunci, verifikasi senar sedang diperbarui."
+        elif touching:
+            active_status = "Jari terdeteksi di area fret — siap digenjreng."
+        elif self.mode == "auto":
+            active_status = status
         else:
-            active_status = f"Panduan aktif ({source})."
+            active_status = "Panduan aktif (kalibrasi manual + optical flow)."
+
         result = {
-            "type": "guide", "chord": label, "registered": True, "mode": self.mode,
-            "status": active_status, "automatic_available": self.detector is not None,
-            "reason": "recovery" if recovery else "ready", "verification": verification,
+            "type": "guide",
+            "chord": label,
+            "registered": True,
+            "mode": self.mode,
+            "status": active_status,
+            "automatic_available": self.detector is not None,
+            "reason": "recovery" if recovery else "ready",
+            "verification": "taper_v2" if self.mode == "auto" else "geometry",
+            "readiness": level,
+            "hint": hint,
+            "touching": touching,
+            "tau": round(float(tau), 4),
             "detector": _SharedPoseDetector.diagnostics(),
-            "corners": (np.asarray(grid) / (width, height)).tolist(),
+            "corners": norm_corners,
             "points": [{"string": string, "fret": fret, "finger": finger,
                         "x": float(x / width), "y": float(y / height)}
                        for (string, fret, finger), (x, y) in zip(fingering, marks)],
@@ -380,11 +539,21 @@ class GuideSession:
                 "tracking": round(tracking_ms, 1), "guard": round(guard_ms, 1)}
 
     def _waiting(self, label, message, *, started=None, tracking_ms=0.0, guard_ms=0.0,
-                 reason="waiting"):
-        result = {"type": "guide", "chord": label, "registered": False, "mode": self.mode,
-                "automatic_available": self.detector is not None,
-                "status": message, "reason": reason, "detector": _SharedPoseDetector.diagnostics(),
-                "corners": [], "points": []}
+                 reason="waiting", readiness="checking", touching=False, corners=None):
+        result = {
+            "type": "guide",
+            "chord": label,
+            "registered": False,
+            "mode": self.mode,
+            "automatic_available": self.detector is not None,
+            "status": message,
+            "reason": reason,
+            "readiness": readiness,
+            "touching": touching,
+            "detector": _SharedPoseDetector.diagnostics(),
+            "corners": corners or [],
+            "points": [],
+        }
         if started is not None:
             result["timing_ms"] = self._timing(started, tracking_ms, guard_ms)
         return result

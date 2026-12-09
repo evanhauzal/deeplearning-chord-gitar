@@ -1,13 +1,349 @@
 /* Video, capture, and overlay share the same unmirrored 4:3 image plane. */
-.guide-right{display:grid;gap:16px;align-content:start;min-width:0}
-.guide-video-wrap{position:relative;aspect-ratio:4/3;background:#0a1010;margin-top:18px;border-radius:7px;overflow:hidden}
-#guide-video{display:block;width:100%;height:100%;object-fit:fill;transform:none}
-#guide-overlay{position:absolute;inset:0;width:100%;height:100%;touch-action:none;pointer-events:none}
-#guide-overlay.calibrating{pointer-events:auto;cursor:crosshair}
-.guide-status{min-height:42px;margin-top:14px;color:var(--amber);line-height:1.5}
-.guide-status.ready{color:var(--green)}
-.guide-controls{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}
-.guide-controls .btn{flex:1;min-width:160px}
-.guide-controls .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.guide-help{color:var(--muted);font-size:12px;line-height:1.6;margin:15px 0 0}
-.guide-help b{color:var(--amber)}
+.shell.practice-wide { max-width: 1520px; padding: 0 22px; }
+.practice-wide .topbar { min-height: 46px; padding: 4px 0; }
+.practice-wide main { padding-bottom: 14px; }
+.practice-wide .eyebrow { display: none; }
+
+.stepper-2 { grid-template-columns: repeat(2, 1fr); margin: 10px 0 18px; }
+.practice-wide .stepper-2 { margin: 6px 0 6px; gap: 8px; }
+.practice-wide .stepper-2 .step { padding: 6px 14px; gap: 10px; }
+.practice-wide .stepper-2 .step-index { font-size: 16px; }
+.practice-wide .stepper-2 .step small { display: none; }
+
+.compact-heading { margin-bottom: 6px; }
+.practice-wide .compact-heading .kicker { display: none; }
+.compact-heading h2 { font-size: clamp(19px, 1.8vw, 24px); margin: 0; }
+.compact-heading .section-icon { padding: 6px 10px; font-size: 9.5px; }
+.practice-wide .stage-actions { margin-top: 10px; }
+.practice-wide footer { padding: 14px 0 20px; }
+
+/* Single-screen 3-column workspace: huge center webcam + aligned left/right columns within 100vh. */
+.practice-studio-layout {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(275px, .9fr) minmax(440px, 1.72fr) minmax(260px, .82fr);
+  align-items: stretch;
+}
+.practice-left, .practice-center, .practice-right {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.practice-left { grid-template-rows: minmax(175px, 1fr) auto; align-content: stretch; }
+.practice-center { grid-template-rows: 1fr; align-content: stretch; }
+.practice-right { grid-template-rows: auto auto 1fr; align-content: stretch; }
+
+.compact-panel { padding: 11px 14px; }
+.chord-browser.compact-panel,
+.guide-camera-panel.compact-panel { display: flex; flex-direction: column; min-height: 0; }
+
+/* Left panel: adaptive catalog height + 100% visible fretboard & chord instructions on one screen. */
+.compact-search { margin: 6px 0; }
+.compact-search input { padding: 6px 6px; font-size: 12.5px; }
+.chord-browser .filters { gap: 4px; }
+.chord-browser .filter { padding: 4px 8px; font-size: 10.5px; }
+.compact-chord-list {
+  flex: 1 1 92px;
+  min-height: 92px;
+  max-height: 240px;
+  grid-auto-rows: max-content;
+  overflow-y: auto;
+  margin-top: 7px;
+  gap: 5px;
+}
+.compact-chord-list .chord-chip { min-height: 29px; padding: 6px 3px; font-size: 11.5px; letter-spacing: -.1px; }
+
+.compact-chord-title { margin-top: 6px; }
+.compact-chord-title h3 { font-size: 22px; margin: 1px 0 2px; line-height: 1.05; }
+.compact-chord-title .chord-glyph { font-size: 30px; }
+
+.compact-fretboard-wrap { margin: 7px 0; padding: 9px 11px; }
+.compact-fretboard-wrap .fretboard-caption { margin-bottom: 6px; font-size: 9px; }
+.compact-fretboard { height: 118px; margin: 2px 6px 18px 2px; }
+.compact-fretboard .fret-dot { width: 20px; height: 20px; font-size: 10.5px; border-width: 1.5px; }
+.compact-fretboard-wrap .fretboard-legend { font-size: 9.5px; gap: 12px; }
+
+.compact-notes-card { padding-top: 7px; gap: 12px; grid-template-columns: minmax(86px, auto) 1fr; }
+.compact-notes-card .notes { margin-top: 5px; gap: 5px; }
+.compact-notes-card .notes span { padding: 3px 6px; font-size: 12px; }
+.compact-notes-card p { margin-top: 4px; font-size: 11.5px; line-height: 1.42; }
+.chord-detail .finger-key { margin-top: 7px; font-size: 10.5px; line-height: 1.4; }
+
+/* Camera panel: maximize 4:3 preview within one-screen height budget while preserving strict 4:3 geometry. */
+.camera-panel-top { flex-wrap: wrap; row-gap: 6px; }
+.camera-status-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.guide-video-wrap {
+  position: relative;
+  width: min(100%, calc((100vh - 240px) * 4 / 3));
+  min-width: 300px;
+  aspect-ratio: 4 / 3;
+  margin: 8px auto 0;
+  background: #0c1211;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .02), 0 8px 24px rgba(0, 0, 0, .28);
+}
+#guide-video { display: block; width: 100%; height: 100%; object-fit: fill; transform: none; }
+#guide-overlay { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; pointer-events: none; z-index: 1; }
+#guide-overlay.calibrating { pointer-events: auto; cursor: crosshair; }
+.camera-placeholder { z-index: 4; }
+
+/* Subtle visual framing boundary & Nut/Fret alignment HUD (overlay-only, never sent to model). */
+.cam-reticle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity .2s ease;
+}
+.reticle-top {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.reticle-pill,
+.reticle-telemetry {
+  background: rgba(14, 21, 20, .78);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(221, 179, 111, .45);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: 600 10.5px var(--sans);
+  color: var(--amber);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+.reticle-telemetry { font: 600 10px var(--mono); color: var(--text); border-color: rgba(255, 255, 255, .18); }
+
+.reticle-safe-box {
+  position: absolute;
+  inset: 14% 6.5% 9% 6.5%;
+  transition: opacity .25s ease;
+}
+.reticle-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(221, 179, 111, .78);
+  border-style: solid;
+  border-width: 0;
+  transition: border-color .2s ease;
+}
+.reticle-corner.tl { top: 0; left: 0; border-top-width: 2.5px; border-left-width: 2.5px; border-top-left-radius: 6px; }
+.reticle-corner.tr { top: 0; right: 0; border-top-width: 2.5px; border-right-width: 2.5px; border-top-right-radius: 6px; }
+.reticle-corner.bl { bottom: 0; left: 0; border-bottom-width: 2.5px; border-left-width: 2.5px; border-bottom-left-radius: 6px; }
+.reticle-corner.br { bottom: 0; right: 0; border-bottom-width: 2.5px; border-right-width: 2.5px; border-bottom-right-radius: 6px; }
+
+.reticle-guide-band {
+  position: absolute;
+  left: 6%;
+  right: 7%;
+  top: 22%;
+  bottom: 22%;
+  transform: rotate(-6deg);
+  display: grid;
+  grid-template-columns: 1fr 86px;
+  gap: 7px;
+  transition: opacity .25s ease;
+}
+.reticle-fret-zone,
+.reticle-nut-zone {
+  border-radius: 8px;
+  border: 1.5px dashed rgba(221, 179, 111, .36);
+  background: rgba(17, 25, 24, .18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .95);
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.reticle-fret-zone span,
+.reticle-nut-zone span {
+  font: 700 10px var(--mono);
+  letter-spacing: .8px;
+  color: rgba(230, 235, 232, .82);
+}
+.reticle-fret-zone small,
+.reticle-nut-zone small {
+  font-size: 9.5px;
+  line-height: 1.25;
+  color: rgba(230, 235, 232, .62);
+  margin-top: 2px;
+}
+.reticle-nut-zone {
+  border-color: rgba(221, 179, 111, .68);
+  background: rgba(221, 179, 111, .08);
+}
+.reticle-nut-zone span { color: var(--amber); }
+
+.cam-reticle.need-nut .reticle-nut-zone {
+  border-color: var(--amber);
+  background: rgba(221, 179, 111, .18);
+  box-shadow: 0 0 14px rgba(221, 179, 111, .2);
+}
+.cam-reticle.is-locked .reticle-guide-band { opacity: 0; }
+.cam-reticle.is-locked .reticle-corner { border-color: rgba(116, 197, 160, .45); }
+.cam-reticle.is-locked .reticle-pill {
+  border-color: rgba(116, 197, 160, .55);
+  color: var(--green);
+}
+.cam-reticle.is-locked .reticle-telemetry {
+  border-color: rgba(116, 197, 160, .4);
+  color: var(--green);
+}
+.cam-reticle.is-warning .reticle-corner { border-color: rgba(223, 130, 122, .85); }
+.cam-reticle.is-warning .reticle-pill { border-color: rgba(223, 130, 122, .7); color: var(--red); }
+.cam-reticle.is-calibrating .reticle-guide-band { opacity: 0; }
+.cam-reticle.is-calibrating .reticle-safe-box { opacity: .28; }
+
+/* Informative empty state before camera & mic activation. */
+.empty-guide-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 2px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--amber-soft);
+  border: 1px solid rgba(221, 179, 111, .38);
+  color: var(--amber);
+  font-size: 20px !important;
+}
+.camera-placeholder b { font-size: 14px; font-weight: 600; color: var(--text); }
+.camera-placeholder small { max-width: 400px; margin: 0 auto; line-height: 1.45; font-size: 11.5px; }
+.empty-guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 450px;
+  margin: 4px auto 0;
+  text-align: left;
+}
+.empty-step {
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(27, 38, 36, .9);
+  border: 1px solid var(--line);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.empty-step strong { display: block; color: var(--amber); font: 600 9.5px var(--mono); margin-bottom: 2px; }
+
+.guide-camera-panel .camera-bottom { margin-top: 8px; }
+
+.guide-status {
+  min-height: 32px;
+  margin-top: 7px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(41, 53, 50, .55);
+  border: 1px solid var(--line);
+  color: var(--amber);
+  font-size: 11.5px;
+  line-height: 1.38;
+  display: flex;
+  align-items: center;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+.guide-status.ready {
+  color: var(--green);
+  background: rgba(116, 197, 160, .1);
+  border-color: rgba(116, 197, 160, .4);
+}
+.guide-status.calibrating {
+  color: #f3d296;
+  background: rgba(221, 179, 111, .16);
+  border-color: rgba(221, 179, 111, .6);
+}
+.guide-status.warning {
+  color: var(--red);
+  background: rgba(223, 130, 122, .12);
+  border-color: rgba(223, 130, 122, .4);
+}
+
+.guide-controls { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.guide-controls .btn { min-height: 36px; padding: 7px 12px; font-size: 12px; }
+.guide-controls #activate-live { flex: 1.55 1 200px; }
+.guide-controls #guide-auto,
+.guide-controls #guide-calibrate { flex: 1 1 130px; }
+.guide-controls .btn.btn-active-live {
+  background: rgba(223, 130, 122, .11);
+  border-color: rgba(223, 130, 122, .52);
+  color: #f0a49e;
+  box-shadow: none;
+}
+.guide-controls .btn.btn-active-live:hover:not(:disabled) {
+  background: rgba(223, 130, 122, .2);
+  border-color: var(--red);
+}
+.guide-controls .btn.btn-mode-active {
+  border-color: rgba(221, 179, 111, .68);
+  color: var(--amber);
+  background: rgba(221, 179, 111, .11);
+}
+
+.toggle-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 11.5px;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle-check input { width: auto; margin: 0; padding: 0; accent-color: var(--amber); cursor: pointer; }
+
+/* Right column: compact hierarchy aligned smoothly with left & center columns. */
+.compact-target-name { font-size: clamp(23px, 2.1vw, 28px); margin: 5px 0 7px; line-height: 1.08; }
+.target-panel .match-badge { padding: 9px 11px; font-size: 12px; }
+.target-subnote { margin: 6px 0 0; font-size: 11px; color: var(--muted); line-height: 1.38; }
+
+.result-panel.compact-panel > small { margin-top: 8px; }
+.compact-prediction-name { font-size: clamp(26px, 2.4vw, 34px); margin: 2px 0 8px; line-height: 1.05; }
+.prediction-name.is-empty { color: var(--muted); opacity: .72; }
+.compact-divider { margin: 10px 0; }
+.result-panel .top3 { margin-top: 5px; }
+.result-panel .top3-row { padding: 6px 0; font-size: 12px; }
+.latency-pill {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: 10px var(--mono);
+}
+
+.guide-help { color: var(--muted); font-size: 11.5px; line-height: 1.46; margin: 6px 0 0; }
+.compact-help { margin-top: 5px; }
+.guide-help b { color: var(--amber); }
+
+@media (max-width: 1180px) {
+  .practice-studio-layout { grid-template-columns: minmax(270px, .92fr) minmax(0, 1.55fr); align-items: start; }
+  .practice-left, .practice-center { height: auto; grid-template-rows: auto; }
+  .chord-browser.compact-panel, .guide-camera-panel.compact-panel { height: auto; }
+  .compact-chord-list { max-height: 170px; }
+  .guide-video-wrap { width: 100%; min-width: 0; }
+  .practice-right { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+  .tip-panel { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .practice-studio-layout, .practice-right { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .shell.practice-wide { padding: 0 15px; }
+  .stepper-2 { grid-template-columns: 1fr; }
+  .empty-guide-steps { grid-template-columns: 1fr; display: none; }
+}

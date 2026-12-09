@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from backend.services import fret_service, stem_service
-from backend.services.guide_service import GuideSession
+from backend.services.guide_service import GuideSession, _SharedPoseDetector, load_v2_bundle
 from backend.services.multimodal_service import (MultimodalService, RollingAudioBuffer,
                                                   decode_audio, decode_image)
 from multimodal_dataset import AUDIO_SAMPLES, SAMPLE_RATE
@@ -45,8 +45,13 @@ class InferRequest(BaseModel):
 
 @app.get("/api/health")
 def health():
+    pt_path, cfg, imgsz = load_v2_bundle()
     return {"status": "ok", "checkpoint_available": service().checkpoint.is_file(),
-            "model_loaded": service()._model is not None}
+            "model_loaded": service()._model is not None,
+            "overlay_v2_available": pt_path.is_file(),
+            "overlay_v2_config": cfg.name,
+            "overlay_v2_imgsz": imgsz,
+            "overlay_detector_loaded": _SharedPoseDetector._detector is not None}
 
 
 @app.get("/api/strings")
@@ -122,7 +127,8 @@ async def fret_guide_socket(ws: WebSocket):
             try:
                 result = await asyncio.to_thread(guide.process, decode_image(message["image"]),
                                                  message["chord"], message.get("corners"),
-                                                 message.get("mode", "auto"))
+                                                 message.get("mode", "auto"),
+                                                 message.get("hide_on_touch"))
                 await ws.send_json(result)
             except (ValueError, KeyError, cv2.error) as exc:
                 await ws.send_json({"type": "guide", "registered": False, "points": [],
@@ -147,8 +153,10 @@ async def recognize_socket(ws: WebSocket):
                 kind = message.get("type")
                 if kind == "target":
                     target = message.get("target")
-                    if target not in fret_service.label_map():
-                        raise ValueError("Target tidak dikenal")
+                    try:
+                        fret_service.resolve_model_target(target)
+                    except KeyError as exc:
+                        raise ValueError("Target tidak dikenal") from exc
                 elif kind == "frame":
                     image = decode_image(message["image"])
                 elif kind == "audio":
@@ -189,3 +197,111 @@ async def recognize_socket(ws: WebSocket):
             processing.cancel()
             with suppress(asyncio.CancelledError):
                 await processing
+
+
+@app.websocket("/ws/practice")
+async def practice_socket(ws: WebSocket):
+    """WebSocket terpadu: OverlayV2 (panduan fret) + MultimodalService (deteksi akor)."""
+    await ws.accept()
+    guide = GuideSession(hide_on_touch=False)
+    buffer = RollingAudioBuffer()
+    image = None
+    target = "A_maj"
+    mode = "auto"
+    hide_on_touch = False
+    pending = None
+    last_onset = -AUDIO_SAMPLES
+    processing_audio = None
+    processing_guide = None
+    send_lock = asyncio.Lock()
+
+    async def send_safe(payload: dict):
+        async with send_lock:
+            await ws.send_json(payload)
+
+    try:
+        while True:
+            message = await ws.receive_json()
+            try:
+                kind = message.get("type")
+                if kind == "target":
+                    candidate = message.get("target")
+                    try:
+                        fret_service.resolve_model_target(candidate)
+                    except KeyError as exc:
+                        raise ValueError("Target tidak dikenal") from exc
+                    target = candidate
+                    if "mode" in message:
+                        mode = message["mode"]
+                    if "hide_on_touch" in message:
+                        hide_on_touch = bool(message["hide_on_touch"])
+                elif kind == "config":
+                    if "mode" in message:
+                        mode = message["mode"]
+                    if "hide_on_touch" in message:
+                        hide_on_touch = bool(message["hide_on_touch"])
+                    if message.get("reset"):
+                        guide._reset_guard()
+                elif kind == "frame":
+                    decoded = decode_image(message["image"])
+                    image = decoded
+                    chord_label = message.get("chord") or target
+                    corners = message.get("corners")
+                    frame_mode = message.get("mode", mode)
+                    frame_hide = bool(message.get("hide_on_touch", hide_on_touch))
+                    if corners is not None and processing_guide is not None and not processing_guide.done():
+                        await processing_guide
+                    if processing_guide is None or processing_guide.done():
+                        async def run_guide(frame_img, selected_chord, manual_corners, guide_mode, hide_flag):
+                            try:
+                                result = await asyncio.to_thread(
+                                    guide.process, frame_img, selected_chord,
+                                    manual_corners, guide_mode, hide_flag,
+                                )
+                                await send_safe(result)
+                            except (ValueError, KeyError, cv2.error) as exc:
+                                await send_safe({
+                                    "type": "guide", "chord": selected_chord, "registered": False,
+                                    "points": [], "corners": [], "status": f"Kalibrasi gagal: {exc}",
+                                })
+                        processing_guide = asyncio.create_task(
+                            run_guide(decoded.copy(), chord_label, corners, frame_mode, frame_hide)
+                        )
+                elif kind == "audio":
+                    rate = int(message.get("sample_rate", SAMPLE_RATE))
+                    buffer.append(decode_audio(message["audio"], rate), rate)
+                    recent = buffer.recent()
+                    if recent is None:
+                        continue
+                    rms = float(np.sqrt(np.mean(recent.astype(np.float64) ** 2)))
+                    await send_safe({"type": "level", "rms": rms})
+                    if rms < 0.012 or image is None or target is None:
+                        continue
+                    if pending is None and buffer.total - last_onset >= AUDIO_SAMPLES:
+                        onset = detect_strum_onset(recent, 0.012, 0.4)
+                        if onset is not None:
+                            last_onset = buffer.total - AUDIO_SAMPLES + onset
+                            pending = max(0, last_onset - round(0.03 * SAMPLE_RATE))
+                            await send_safe({"type": "status", "status": "Merekam 1 detik petikan..."})
+                    if pending is not None and buffer.total >= pending + AUDIO_SAMPLES:
+                        offset = buffer.total - (pending + AUDIO_SAMPLES)
+                        clip = buffer.data[-(AUDIO_SAMPLES + offset):len(buffer.data) - offset if offset else None].copy()
+                        pending = None
+                        if len(clip) == AUDIO_SAMPLES and (processing_audio is None or processing_audio.done()):
+                            async def run_audio(samples, frame_img, selected):
+                                try:
+                                    result = await asyncio.to_thread(service().predict, samples, frame_img, selected)
+                                    await send_safe({"type": "prediction", **result})
+                                except (ValueError, RuntimeError, FileNotFoundError) as exc:
+                                    await send_safe({"type": "error", "error": str(exc)})
+                            processing_audio = asyncio.create_task(run_audio(clip, image.copy(), target))
+            except (ValueError, KeyError) as exc:
+                await send_safe({"type": "error", "error": str(exc)})
+    except WebSocketDisconnect:
+        pass
+    finally:
+        for task in (processing_audio, processing_guide):
+            if task is not None:
+                task.cancel()
+                with suppress(asyncio.CancelledError):
+                    await task

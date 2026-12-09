@@ -14,7 +14,7 @@ from benchmark_models import MobileNetV3_AudioCNN
 from multimodal_dataset import AUDIO_SAMPLES, SAMPLE_RATE, prepare_batch_v2
 from realtime_demo import (detect_strum_onset, extract_audio_live, has_visible_image,
                            is_polyphonic_strum, normalize_live_clip)
-from backend.services.fret_service import label_map
+from backend.services.fret_service import EXCLUDED_MODEL_LABELS, label_map, resolve_model_target
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECKPOINT = ROOT / "TRAINING_REPORTS_AUGMENTED_AUDIO" / "best_mobilenetv3_audiocnn_aug.pt"
@@ -77,6 +77,7 @@ class MultimodalService:
         self._lock = threading.Lock()
         self._infer_lock = threading.Lock()
         self.labels = [name for name, _ in sorted(label_map().items(), key=lambda item: item[1])]
+        self._excluded_indices = [i for i, name in enumerate(self.labels) if name in EXCLUDED_MODEL_LABELS]
 
     @property
     def model(self):
@@ -94,8 +95,12 @@ class MultimodalService:
 
     def predict(self, samples: np.ndarray, image: Image.Image, target: str | None = None,
                 require_strum=True, require_visual=True) -> dict:
-        if target is not None and target not in self.labels:
-            raise ValueError("Target akor tidak dikenal")
+        model_target = None
+        if target is not None:
+            try:
+                model_target = resolve_model_target(target)
+            except KeyError as exc:
+                raise ValueError("Target akor tidak dikenal") from exc
         if len(samples) != AUDIO_SAMPLES or not np.isfinite(samples).all():
             raise ValueError("Butuh audio mono tepat 1 detik pada 22050 Hz")
         start = time.perf_counter()
@@ -115,12 +120,17 @@ class MultimodalService:
         inputs = prepare_batch_v2(mel.unsqueeze(0), chroma.unsqueeze(0), visual.unsqueeze(0), self.device)
         with self._infer_lock, torch.inference_mode(), torch.amp.autocast("cuda", enabled=self.device.type == "cuda"):
             logits = self.model(*inputs)
-            scores, indices = torch.softmax(logits.float(), dim=1).topk(3, dim=1)
+            probs = torch.softmax(logits.float(), dim=1)
+            if self._excluded_indices:
+                probs[:, self._excluded_indices] = 0.0
+                total = probs.sum(dim=1, keepdim=True)
+                probs = torch.where(total > 0, probs / total, probs)
+            scores, indices = probs.topk(3, dim=1)
             if self.device.type == "cuda":
                 torch.cuda.synchronize(self.device)
         top3 = [{"chord": self.labels[i], "confidence": float(score)}
                 for score, i in zip(scores[0].cpu().tolist(), indices[0].cpu().tolist())]
         return {"status": "Prediksi siap", "predicted_chord": top3[0]["chord"],
                 "confidence": top3[0]["confidence"], "top3_predictions": top3,
-                "is_match": top3[0]["chord"] == target if target else None,
+                "is_match": top3[0]["chord"] == model_target if model_target else None,
                 "target_chord": target, "rms": rms, "inference_ms": round((time.perf_counter() - start) * 1000, 1)}

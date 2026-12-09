@@ -1,0 +1,1422 @@
+{
+  "locked_v2_cfg": {
+    "name": "v2_all_de2_r4",
+    "params": {
+      "relax_indexed_wires": true,
+      "nut_axis_and_endpoint_refine": true,
+      "taper_aware_homography": true,
+      "direct_taper_marks": true,
+      "tracker_v2": true,
+      "nutless_fallback": true,
+      "crop_refine": true,
+      "detect_every": 2,
+      "refresh_every": 4
+    }
+  },
+  "stage_b_trained": [
+    {
+      "name": "s_adamw_pose18_960",
+      "run_name": "full_s_adamw_pose18_960",
+      "spec": {
+        "name": "s_adamw_pose18_960",
+        "weights": "yolo26s-pose.pt",
+        "optimizer": "AdamW",
+        "lr0": 0.001,
+        "pose": 18.0,
+        "box": 7.5,
+        "degrees": 10.0,
+        "perspective": 0.0,
+        "imgsz": 960
+      },
+      "best_pt": "outputs/v2_scientific/phase4/runs_stage_b/full_s_adamw_pose18_960/weights/best.pt",
+      "epochs_requested": 75,
+      "epochs_ran": 46,
+      "best_epoch": 35,
+      "early_stopped": true,
+      "train_sec": 1020.35,
+      "val": {
+        "box_p": 0.9555,
+        "box_r": 0.9264,
+        "box_map50": 0.9558,
+        "box_map50_95": 0.6654,
+        "pose_p": 0.9679,
+        "pose_r": 0.9379,
+        "pose_map50": 0.9671,
+        "pose_map50_95": 0.9339
+      },
+      "composite_score": 0.9466,
+      "test": {
+        "box_p": 0.9174,
+        "box_r": 0.8733,
+        "box_map50": 0.8994,
+        "box_map50_95": 0.5609,
+        "pose_p": 0.9585,
+        "pose_r": 0.9143,
+        "pose_map50": 0.963,
+        "pose_map50_95": 0.9017
+      },
+      "dev_clips": {
+        "overall": {
+          "labeled": 30,
+          "shown": 30,
+          "correct": 21,
+          "exact_rate": 0.7,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            23,
+            28,
+            26
+          ],
+          "median_px": 2.741,
+          "p90_px": 4.951
+        },
+        "clips": {
+          "acoustic_MindOverTime_5": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 7,
+            "exact_rate": 0.7,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              7,
+              10,
+              10
+            ],
+            "median_px": 2.565,
+            "p90_px": 3.046
+          },
+          "classic_FlyMeToTheMoon_9": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 4,
+            "exact_rate": 0.4,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              6,
+              8,
+              6
+            ],
+            "median_px": 4.687,
+            "p90_px": 7.985
+          },
+          "classic_StarWars_12": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 10,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              10,
+              10,
+              10
+            ],
+            "median_px": 2.315,
+            "p90_px": 3.209
+          }
+        },
+        "fps_e2e": 37.97
+      },
+      "data_teman": {
+        "default_640": {
+          "ok": 10,
+          "total": 64
+        },
+        "stretch_640x640": {
+          "ok": 46,
+          "total": 64
+        },
+        "best_of_two": {
+          "ok": 47,
+          "total": 64
+        }
+      },
+      "guifir_800": {
+        "total_frames": 11707,
+        "overall": {
+          "labeled": 800,
+          "shown": 800,
+          "correct": 604,
+          "exact_rate": 0.755,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            607,
+            670,
+            676
+          ],
+          "median_px": 2.494,
+          "p90_px": 49.288
+        },
+        "no_capo": {
+          "labeled": 318,
+          "shown": 318,
+          "correct": 267,
+          "exact_rate": 0.8396,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            267,
+            279,
+            279
+          ],
+          "median_px": 1.926,
+          "p90_px": 34.228
+        },
+        "capo": {
+          "labeled": 482,
+          "shown": 482,
+          "correct": 337,
+          "exact_rate": 0.6992,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            340,
+            391,
+            397
+          ],
+          "median_px": 2.982,
+          "p90_px": 126.232
+        },
+        "by_capo": {
+          "0": {
+            "labeled": 318,
+            "shown": 318,
+            "correct": 267,
+            "exact_rate": 0.8396,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              267,
+              279,
+              279
+            ],
+            "median_px": 1.926,
+            "p90_px": 34.228
+          },
+          "1": {
+            "labeled": 50,
+            "shown": 50,
+            "correct": 28,
+            "exact_rate": 0.56,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              28,
+              28,
+              28
+            ],
+            "median_px": 1.603,
+            "p90_px": 28.344
+          },
+          "2": {
+            "labeled": 159,
+            "shown": 159,
+            "correct": 116,
+            "exact_rate": 0.7296,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              119,
+              152,
+              153
+            ],
+            "median_px": 4.115,
+            "p90_px": 7.609
+          },
+          "3": {
+            "labeled": 158,
+            "shown": 158,
+            "correct": 78,
+            "exact_rate": 0.4937,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              78,
+              96,
+              101
+            ],
+            "median_px": 5.061,
+            "p90_px": 184.502
+          },
+          "4": {
+            "labeled": 29,
+            "shown": 29,
+            "correct": 29,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              29,
+              29,
+              29
+            ],
+            "median_px": 1.775,
+            "p90_px": 2.131
+          },
+          "5": {
+            "labeled": 43,
+            "shown": 43,
+            "correct": 43,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              43,
+              43,
+              43
+            ],
+            "median_px": 2.597,
+            "p90_px": 2.846
+          },
+          "6": {
+            "labeled": 43,
+            "shown": 43,
+            "correct": 43,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              43,
+              43,
+              43
+            ],
+            "median_px": 3.371,
+            "p90_px": 3.977
+          }
+        },
+        "cumulative_sec": 536.85,
+        "est_fps_single_stream": 21.81
+      }
+    },
+    {
+      "name": "s_adamw_base",
+      "run_name": "full_s_adamw_base",
+      "spec": {
+        "name": "s_adamw_base",
+        "weights": "yolo26s-pose.pt",
+        "optimizer": "AdamW",
+        "lr0": 0.001,
+        "pose": 12.0,
+        "box": 7.5,
+        "degrees": 10.0,
+        "perspective": 0.0,
+        "imgsz": 640
+      },
+      "best_pt": "outputs/v2_scientific/phase4/runs_stage_b/full_s_adamw_base/weights/best.pt",
+      "epochs_requested": 75,
+      "epochs_ran": 72,
+      "best_epoch": 39,
+      "early_stopped": true,
+      "train_sec": 770.86,
+      "val": {
+        "box_p": 0.9561,
+        "box_r": 0.8573,
+        "box_map50": 0.9281,
+        "box_map50_95": 0.6718,
+        "pose_p": 0.9705,
+        "pose_r": 0.8717,
+        "pose_map50": 0.9491,
+        "pose_map50_95": 0.9236
+      },
+      "composite_score": 0.9309,
+      "test": {
+        "box_p": 0.9123,
+        "box_r": 0.8189,
+        "box_map50": 0.8591,
+        "box_map50_95": 0.5499,
+        "pose_p": 0.9524,
+        "pose_r": 0.8628,
+        "pose_map50": 0.9209,
+        "pose_map50_95": 0.8614
+      },
+      "dev_clips": {
+        "overall": {
+          "labeled": 30,
+          "shown": 30,
+          "correct": 21,
+          "exact_rate": 0.7,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            22,
+            26,
+            25
+          ],
+          "median_px": 2.942,
+          "p90_px": 5.13
+        },
+        "clips": {
+          "acoustic_MindOverTime_5": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 6,
+            "exact_rate": 0.6,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              6,
+              9,
+              9
+            ],
+            "median_px": 2.861,
+            "p90_px": 10.744
+          },
+          "classic_FlyMeToTheMoon_9": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 5,
+            "exact_rate": 0.5,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              6,
+              7,
+              6
+            ],
+            "median_px": 4.354,
+            "p90_px": 5.282
+          },
+          "classic_StarWars_12": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 10,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              10,
+              10,
+              10
+            ],
+            "median_px": 2.246,
+            "p90_px": 3.364
+          }
+        },
+        "fps_e2e": 38.81
+      },
+      "data_teman": {
+        "default_640": {
+          "ok": 32,
+          "total": 64
+        },
+        "stretch_640x640": {
+          "ok": 31,
+          "total": 64
+        },
+        "best_of_two": {
+          "ok": 40,
+          "total": 64
+        }
+      },
+      "guifir_800": {
+        "total_frames": 11707,
+        "overall": {
+          "labeled": 800,
+          "shown": 800,
+          "correct": 696,
+          "exact_rate": 0.87,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            700,
+            776,
+            790
+          ],
+          "median_px": 2.045,
+          "p90_px": 5.874
+        },
+        "no_capo": {
+          "labeled": 318,
+          "shown": 318,
+          "correct": 286,
+          "exact_rate": 0.8994,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            286,
+            317,
+            318
+          ],
+          "median_px": 1.649,
+          "p90_px": 3.601
+        },
+        "capo": {
+          "labeled": 482,
+          "shown": 482,
+          "correct": 410,
+          "exact_rate": 0.8506,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            414,
+            459,
+            472
+          ],
+          "median_px": 2.546,
+          "p90_px": 6.508
+        },
+        "by_capo": {
+          "0": {
+            "labeled": 318,
+            "shown": 318,
+            "correct": 286,
+            "exact_rate": 0.8994,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              286,
+              317,
+              318
+            ],
+            "median_px": 1.649,
+            "p90_px": 3.601
+          },
+          "1": {
+            "labeled": 50,
+            "shown": 50,
+            "correct": 49,
+            "exact_rate": 0.98,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              49,
+              49,
+              49
+            ],
+            "median_px": 1.165,
+            "p90_px": 1.694
+          },
+          "2": {
+            "labeled": 159,
+            "shown": 159,
+            "correct": 116,
+            "exact_rate": 0.7296,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              120,
+              153,
+              154
+            ],
+            "median_px": 4.22,
+            "p90_px": 7.518
+          },
+          "3": {
+            "labeled": 158,
+            "shown": 158,
+            "correct": 130,
+            "exact_rate": 0.8228,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              130,
+              142,
+              154
+            ],
+            "median_px": 4.269,
+            "p90_px": 5.976
+          },
+          "4": {
+            "labeled": 29,
+            "shown": 29,
+            "correct": 29,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              29,
+              29,
+              29
+            ],
+            "median_px": 1.791,
+            "p90_px": 2.358
+          },
+          "5": {
+            "labeled": 43,
+            "shown": 43,
+            "correct": 43,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              43,
+              43,
+              43
+            ],
+            "median_px": 2.311,
+            "p90_px": 2.571
+          },
+          "6": {
+            "labeled": 43,
+            "shown": 43,
+            "correct": 43,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              43,
+              43,
+              43
+            ],
+            "median_px": 3.26,
+            "p90_px": 3.995
+          }
+        },
+        "cumulative_sec": 414.25,
+        "est_fps_single_stream": 28.26
+      }
+    },
+    {
+      "name": "n11_adamw_pose18",
+      "run_name": "full_n11_adamw_pose18",
+      "spec": {
+        "name": "n11_adamw_pose18",
+        "weights": "yolo11n-pose.pt",
+        "optimizer": "AdamW",
+        "lr0": 0.001,
+        "pose": 18.0,
+        "box": 7.5,
+        "degrees": 15.0,
+        "perspective": 0.0,
+        "imgsz": 640
+      },
+      "best_pt": "outputs/v2_scientific/phase4/runs_stage_b/full_n11_adamw_pose18/weights/best.pt",
+      "epochs_requested": 75,
+      "epochs_ran": 75,
+      "best_epoch": 52,
+      "early_stopped": false,
+      "train_sec": 348.59,
+      "val": {
+        "box_p": 0.8996,
+        "box_r": 0.8171,
+        "box_map50": 0.8727,
+        "box_map50_95": 0.6016,
+        "pose_p": 0.9292,
+        "pose_r": 0.8469,
+        "pose_map50": 0.9437,
+        "pose_map50_95": 0.9045
+      },
+      "composite_score": 0.9079,
+      "test": {
+        "box_p": 0.8587,
+        "box_r": 0.7419,
+        "box_map50": 0.8068,
+        "box_map50_95": 0.4902,
+        "pose_p": 0.9205,
+        "pose_r": 0.8182,
+        "pose_map50": 0.8963,
+        "pose_map50_95": 0.8323
+      },
+      "dev_clips": {
+        "overall": {
+          "labeled": 30,
+          "shown": 30,
+          "correct": 21,
+          "exact_rate": 0.7,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            22,
+            28,
+            27
+          ],
+          "median_px": 2.778,
+          "p90_px": 4.923
+        },
+        "clips": {
+          "acoustic_MindOverTime_5": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 5,
+            "exact_rate": 0.5,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              5,
+              9,
+              10
+            ],
+            "median_px": 2.67,
+            "p90_px": 3.263
+          },
+          "classic_FlyMeToTheMoon_9": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 6,
+            "exact_rate": 0.6,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              7,
+              9,
+              7
+            ],
+            "median_px": 4.461,
+            "p90_px": 5.285
+          },
+          "classic_StarWars_12": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 10,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              10,
+              10,
+              10
+            ],
+            "median_px": 1.996,
+            "p90_px": 2.949
+          }
+        },
+        "fps_e2e": 37.52
+      },
+      "data_teman": {
+        "default_640": {
+          "ok": 44,
+          "total": 64
+        },
+        "stretch_640x640": {
+          "ok": 47,
+          "total": 64
+        },
+        "best_of_two": {
+          "ok": 54,
+          "total": 64
+        }
+      },
+      "guifir_800": {
+        "total_frames": 11707,
+        "overall": {
+          "labeled": 800,
+          "shown": 800,
+          "correct": 661,
+          "exact_rate": 0.8263,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            670,
+            742,
+            754
+          ],
+          "median_px": 2.284,
+          "p90_px": 6.45
+        },
+        "no_capo": {
+          "labeled": 318,
+          "shown": 318,
+          "correct": 281,
+          "exact_rate": 0.8836,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            284,
+            312,
+            312
+          ],
+          "median_px": 1.978,
+          "p90_px": 5.242
+        },
+        "capo": {
+          "labeled": 482,
+          "shown": 482,
+          "correct": 380,
+          "exact_rate": 0.7884,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            386,
+            430,
+            442
+          ],
+          "median_px": 2.749,
+          "p90_px": 7.756
+        },
+        "by_capo": {
+          "0": {
+            "labeled": 318,
+            "shown": 318,
+            "correct": 281,
+            "exact_rate": 0.8836,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              284,
+              312,
+              312
+            ],
+            "median_px": 1.978,
+            "p90_px": 5.242
+          },
+          "1": {
+            "labeled": 50,
+            "shown": 50,
+            "correct": 27,
+            "exact_rate": 0.54,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              27,
+              27,
+              27
+            ],
+            "median_px": 2.176,
+            "p90_px": 28.16
+          },
+          "2": {
+            "labeled": 159,
+            "shown": 159,
+            "correct": 111,
+            "exact_rate": 0.6981,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              117,
+              150,
+              145
+            ],
+            "median_px": 3.826,
+            "p90_px": 7.681
+          },
+          "3": {
+            "labeled": 158,
+            "shown": 158,
+            "correct": 127,
+            "exact_rate": 0.8038,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              127,
+              138,
+              155
+            ],
+            "median_px": 3.78,
+            "p90_px": 5.931
+          },
+          "4": {
+            "labeled": 29,
+            "shown": 29,
+            "correct": 29,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              29,
+              29,
+              29
+            ],
+            "median_px": 1.873,
+            "p90_px": 2.351
+          },
+          "5": {
+            "labeled": 43,
+            "shown": 43,
+            "correct": 43,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              43,
+              43,
+              43
+            ],
+            "median_px": 2.249,
+            "p90_px": 2.643
+          },
+          "6": {
+            "labeled": 43,
+            "shown": 43,
+            "correct": 43,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              43,
+              43,
+              43
+            ],
+            "median_px": 3.389,
+            "p90_px": 4.121
+          }
+        },
+        "cumulative_sec": 409.46,
+        "est_fps_single_stream": 28.59
+      }
+    }
+  ],
+  "historical_baselines_on_v2_cfg": [
+    {
+      "name": "hist_yolo26s_pose_v1",
+      "best_pt": "outputs/model_benchmark/gv_yolo_pose_v1/benchmark/yolo26s-pose/weights/best.pt",
+      "imgsz": 640,
+      "val": {
+        "box_p": 0.9582,
+        "box_r": 0.9407,
+        "box_map50": 0.9652,
+        "box_map50_95": 0.7425,
+        "pose_p": 0.9498,
+        "pose_r": 0.9479,
+        "pose_map50": 0.9666,
+        "pose_map50_95": 0.9455
+      },
+      "test": {
+        "box_p": 0.9351,
+        "box_r": 0.8275,
+        "box_map50": 0.9012,
+        "box_map50_95": 0.5867,
+        "pose_p": 0.9312,
+        "pose_r": 0.8838,
+        "pose_map50": 0.9365,
+        "pose_map50_95": 0.8721
+      },
+      "dev_clips": {
+        "overall": {
+          "labeled": 30,
+          "shown": 30,
+          "correct": 23,
+          "exact_rate": 0.7667,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            25,
+            27,
+            25
+          ],
+          "median_px": 2.63,
+          "p90_px": 4.858
+        },
+        "clips": {
+          "acoustic_MindOverTime_5": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 8,
+            "exact_rate": 0.8,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              8,
+              10,
+              10
+            ],
+            "median_px": 2.346,
+            "p90_px": 3.315
+          },
+          "classic_FlyMeToTheMoon_9": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 5,
+            "exact_rate": 0.5,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              7,
+              7,
+              5
+            ],
+            "median_px": 4.354,
+            "p90_px": 5.48
+          },
+          "classic_StarWars_12": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 10,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              10,
+              10,
+              10
+            ],
+            "median_px": 2.327,
+            "p90_px": 3.929
+          }
+        },
+        "fps_e2e": 40.43
+      },
+      "data_teman": {
+        "default_640": {
+          "ok": 54,
+          "total": 64
+        },
+        "stretch_640x640": {
+          "ok": 53,
+          "total": 64
+        },
+        "best_of_two": {
+          "ok": 61,
+          "total": 64
+        }
+      },
+      "guifir_800": {
+        "total_frames": 11707,
+        "overall": {
+          "labeled": 800,
+          "shown": 800,
+          "correct": 683,
+          "exact_rate": 0.8538,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            692,
+            760,
+            773
+          ],
+          "median_px": 2.329,
+          "p90_px": 6.095
+        },
+        "no_capo": {
+          "labeled": 318,
+          "shown": 318,
+          "correct": 282,
+          "exact_rate": 0.8868,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            285,
+            308,
+            315
+          ],
+          "median_px": 2.17,
+          "p90_px": 5.445
+        },
+        "capo": {
+          "labeled": 482,
+          "shown": 482,
+          "correct": 401,
+          "exact_rate": 0.832,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            407,
+            452,
+            458
+          ],
+          "median_px": 2.57,
+          "p90_px": 7.133
+        },
+        "by_capo": {
+          "0": {
+            "labeled": 318,
+            "shown": 318,
+            "correct": 282,
+            "exact_rate": 0.8868,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              285,
+              308,
+              315
+            ],
+            "median_px": 2.17,
+            "p90_px": 5.445
+          },
+          "1": {
+            "labeled": 50,
+            "shown": 50,
+            "correct": 43,
+            "exact_rate": 0.86,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              43,
+              43,
+              43
+            ],
+            "median_px": 1.53,
+            "p90_px": 24.774
+          },
+          "2": {
+            "labeled": 159,
+            "shown": 159,
+            "correct": 107,
+            "exact_rate": 0.673,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              113,
+              146,
+              143
+            ],
+            "median_px": 4.063,
+            "p90_px": 7.864
+          },
+          "3": {
+            "labeled": 158,
+            "shown": 158,
+            "correct": 136,
+            "exact_rate": 0.8608,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              136,
+              148,
+              157
+            ],
+            "median_px": 3.742,
+            "p90_px": 5.811
+          },
+          "4": {
+            "labeled": 29,
+            "shown": 29,
+            "correct": 29,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              29,
+              29,
+              29
+            ],
+            "median_px": 1.89,
+            "p90_px": 2.473
+          },
+          "5": {
+            "labeled": 43,
+            "shown": 43,
+            "correct": 43,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              43,
+              43,
+              43
+            ],
+            "median_px": 2.294,
+            "p90_px": 2.564
+          },
+          "6": {
+            "labeled": 43,
+            "shown": 43,
+            "correct": 43,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              43,
+              43,
+              43
+            ],
+            "median_px": 3.457,
+            "p90_px": 4.288
+          }
+        },
+        "cumulative_sec": 411.27,
+        "est_fps_single_stream": 28.47
+      }
+    },
+    {
+      "name": "hist_yolo26n_historis",
+      "best_pt": "runs/pose/baseline_20261125T152214435034Z/weights/best.pt",
+      "imgsz": 640,
+      "val": {
+        "box_p": 0.9501,
+        "box_r": 0.8416,
+        "box_map50": 0.9325,
+        "box_map50_95": 0.6821,
+        "pose_p": 0.9538,
+        "pose_r": 0.8525,
+        "pose_map50": 0.9392,
+        "pose_map50_95": 0.9066
+      },
+      "test": {
+        "box_p": 0.9378,
+        "box_r": 0.759,
+        "box_map50": 0.875,
+        "box_map50_95": 0.5518,
+        "pose_p": 0.9205,
+        "pose_r": 0.8143,
+        "pose_map50": 0.9121,
+        "pose_map50_95": 0.8478
+      },
+      "dev_clips": {
+        "overall": {
+          "labeled": 30,
+          "shown": 30,
+          "correct": 21,
+          "exact_rate": 0.7,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            24,
+            26,
+            24
+          ],
+          "median_px": 2.835,
+          "p90_px": 5.162
+        },
+        "clips": {
+          "acoustic_MindOverTime_5": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 7,
+            "exact_rate": 0.7,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              8,
+              9,
+              8
+            ],
+            "median_px": 2.599,
+            "p90_px": 11.099
+          },
+          "classic_FlyMeToTheMoon_9": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 4,
+            "exact_rate": 0.4,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              6,
+              7,
+              6
+            ],
+            "median_px": 4.624,
+            "p90_px": 7.809
+          },
+          "classic_StarWars_12": {
+            "labeled": 10,
+            "shown": 10,
+            "correct": 10,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              10,
+              10,
+              10
+            ],
+            "median_px": 2.144,
+            "p90_px": 3.145
+          }
+        },
+        "fps_e2e": 38.1
+      },
+      "data_teman": {
+        "default_640": {
+          "ok": 60,
+          "total": 64
+        },
+        "stretch_640x640": {
+          "ok": 61,
+          "total": 64
+        },
+        "best_of_two": {
+          "ok": 64,
+          "total": 64
+        }
+      },
+      "guifir_800": {
+        "total_frames": 11707,
+        "overall": {
+          "labeled": 800,
+          "shown": 800,
+          "correct": 615,
+          "exact_rate": 0.7688,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            633,
+            697,
+            699
+          ],
+          "median_px": 2.165,
+          "p90_px": 11.992
+        },
+        "no_capo": {
+          "labeled": 318,
+          "shown": 318,
+          "correct": 238,
+          "exact_rate": 0.7484,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            250,
+            274,
+            266
+          ],
+          "median_px": 1.956,
+          "p90_px": 26.61
+        },
+        "capo": {
+          "labeled": 482,
+          "shown": 482,
+          "correct": 377,
+          "exact_rate": 0.7822,
+          "shown_rate": 1.0,
+          "correct_by_point": [
+            383,
+            423,
+            433
+          ],
+          "median_px": 2.487,
+          "p90_px": 9.49
+        },
+        "by_capo": {
+          "0": {
+            "labeled": 318,
+            "shown": 318,
+            "correct": 238,
+            "exact_rate": 0.7484,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              250,
+              274,
+              266
+            ],
+            "median_px": 1.956,
+            "p90_px": 26.61
+          },
+          "1": {
+            "labeled": 50,
+            "shown": 50,
+            "correct": 38,
+            "exact_rate": 0.76,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              38,
+              38,
+              38
+            ],
+            "median_px": 1.331,
+            "p90_px": 54.336
+          },
+          "2": {
+            "labeled": 159,
+            "shown": 159,
+            "correct": 106,
+            "exact_rate": 0.6667,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              112,
+              136,
+              134
+            ],
+            "median_px": 4.125,
+            "p90_px": 13.671
+          },
+          "3": {
+            "labeled": 158,
+            "shown": 158,
+            "correct": 118,
+            "exact_rate": 0.7468,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              118,
+              134,
+              146
+            ],
+            "median_px": 3.3,
+            "p90_px": 9.621
+          },
+          "4": {
+            "labeled": 29,
+            "shown": 29,
+            "correct": 29,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              29,
+              29,
+              29
+            ],
+            "median_px": 1.824,
+            "p90_px": 2.221
+          },
+          "5": {
+            "labeled": 43,
+            "shown": 43,
+            "correct": 43,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              43,
+              43,
+              43
+            ],
+            "median_px": 1.981,
+            "p90_px": 2.151
+          },
+          "6": {
+            "labeled": 43,
+            "shown": 43,
+            "correct": 43,
+            "exact_rate": 1.0,
+            "shown_rate": 1.0,
+            "correct_by_point": [
+              43,
+              43,
+              43
+            ],
+            "median_px": 3.21,
+            "p90_px": 4.138
+          }
+        },
+        "cumulative_sec": 412.71,
+        "est_fps_single_stream": 28.37
+      }
+    }
+  ],
+  "selected_final_model": {
+    "name": "s_adamw_base",
+    "best_pt": "outputs/v2_scientific/phase4/runs_stage_b/full_s_adamw_base/weights/best.pt",
+    "imgsz": 640,
+    "selection_basis": "validation_pose_map50_95",
+    "validation": {
+      "box_p": 0.9561,
+      "box_r": 0.8573,
+      "box_map50": 0.9281,
+      "box_map50_95": 0.6718,
+      "pose_p": 0.9705,
+      "pose_r": 0.8717,
+      "pose_map50": 0.9491,
+      "pose_map50_95": 0.9236,
+      "speed_ms": {
+        "preprocess": 0.363,
+        "inference": 4.6284,
+        "loss": 0.0004,
+        "postprocess": 0.6774
+      }
+    },
+    "test": {
+      "box_p": 0.9123,
+      "box_r": 0.8189,
+      "box_map50": 0.8591,
+      "box_map50_95": 0.5499,
+      "pose_p": 0.9524,
+      "pose_r": 0.8628,
+      "pose_map50": 0.9209,
+      "pose_map50_95": 0.8614,
+      "speed_ms": {
+        "preprocess": 0.3437,
+        "inference": 4.6446,
+        "loss": 0.0004,
+        "postprocess": 0.6871
+      }
+    }
+  },
+  "model_selection": {
+    "protocol": {
+      "selection_split": "guitar_fret_v2/val (86 images)",
+      "held_out_reporting": [
+        "guitar_fret_v2/test (72 images)",
+        "guifir_800 (800 samples / 39 clips)",
+        "dev_clips (30 labeled frames)",
+        "data_teman (64 photos)"
+      ],
+      "eligibility": "Stage B full run on guitar_fret_v2 + imgsz <= 640 (real-time deployment)",
+      "primary_metric": "validation pose mAP50-95",
+      "tie_breakers": [
+        "validation pose mAP50",
+        "validation box mAP50-95",
+        "validation box mAP50",
+        "fewer parameters",
+        "lower inference latency"
+      ],
+      "note": "GuiFIR/test are never used to choose the model; they are held-out evidence."
+    },
+    "winner": {
+      "name": "s_adamw_base",
+      "stage": "B",
+      "best_pt": "outputs/v2_scientific/phase4/runs_stage_b/full_s_adamw_base/weights/best.pt",
+      "imgsz": 640,
+      "val": {
+        "box_p": 0.9561,
+        "box_r": 0.8573,
+        "box_map50": 0.9281,
+        "box_map50_95": 0.6718,
+        "pose_p": 0.9705,
+        "pose_r": 0.8717,
+        "pose_map50": 0.9491,
+        "pose_map50_95": 0.9236,
+        "speed_ms": {
+          "preprocess": 0.363,
+          "inference": 4.6284,
+          "loss": 0.0004,
+          "postprocess": 0.6774
+        }
+      },
+      "test": {
+        "box_p": 0.9123,
+        "box_r": 0.8189,
+        "box_map50": 0.8591,
+        "box_map50_95": 0.5499,
+        "pose_p": 0.9524,
+        "pose_r": 0.8628,
+        "pose_map50": 0.9209,
+        "pose_map50_95": 0.8614,
+        "speed_ms": {
+          "preprocess": 0.3437,
+          "inference": 4.6446,
+          "loss": 0.0004,
+          "postprocess": 0.6871
+        }
+      },
+      "reason": "Highest validation pose mAP50-95 (0.9236) among eligible v2-trained real-time checkpoints."
+    },
+    "best_v2_accuracy_model": {
+      "name": "s_adamw_pose18_960",
+      "best_pt": "outputs/v2_scientific/phase4/runs_stage_b/full_s_adamw_pose18_960/weights/best.pt",
+      "imgsz": 960,
+      "val_pose_map50_95": 0.9339,
+      "reason": "Best validation accuracy among all v2-trained checkpoints (including imgsz=960)."
+    },
+    "best_reference_baseline": {
+      "name": "hist_yolo26s_pose_v1",
+      "best_pt": "outputs/model_benchmark/gv_yolo_pose_v1/benchmark/yolo26s-pose/weights/best.pt",
+      "imgsz": 640,
+      "val_pose_map50_95": 0.9455,
+      "reason": "Historical reference only; trained on the old dataset, so it is not eligible for the v2 model slot."
+    },
+    "eligible_ranking": [
+      "s_adamw_base",
+      "n11_adamw_pose18"
+    ]
+  }
+}

@@ -4,8 +4,8 @@
     "INDOOR_labeled": "datasets/data teman/INDOOR_labeled",
     "gambar ss": "datasets/data teman/gambar ss"
   },
-  "label_count": 46,
-  "available_shape_count": 46,
+  "label_count": 44,
+  "available_shape_count": 44,
   "missing_shape_labels": [],
   "catalog": [
     {
@@ -336,39 +336,6 @@
         {
           "string": 1,
           "fret": 2,
-          "finger": 1
-        }
-      ]
-    },
-    {
-      "label": "B#",
-      "sources": {
-        "gambar ss": {
-          "categories": [
-            "#"
-          ],
-          "file_count": 1,
-          "files": [
-            "datasets/data teman/gambar ss/#/B#.jpg"
-          ]
-        }
-      },
-      "shape_status": "cataloged",
-      "shape_name": "C",
-      "fingering": [
-        {
-          "string": 5,
-          "fret": 3,
-          "finger": 3
-        },
-        {
-          "string": 4,
-          "fret": 2,
-          "finger": 2
-        },
-        {
-          "string": 2,
-          "fret": 1,
           "finger": 1
         }
       ]
@@ -1030,24 +997,19 @@
       "shape_name": "D#sus2",
       "fingering": [
         {
-          "string": 6,
+          "string": 5,
           "fret": 6,
           "finger": 1
         },
         {
-          "string": 5,
+          "string": 4,
           "fret": 8,
           "finger": 3
         },
         {
-          "string": 4,
-          "fret": 8,
-          "finger": 4
-        },
-        {
           "string": 3,
           "fret": 8,
-          "finger": 2
+          "finger": 4
         },
         {
           "string": 2,
@@ -1266,54 +1228,6 @@
         },
         {
           "string": 3,
-          "fret": 1,
-          "finger": 1
-        }
-      ]
-    },
-    {
-      "label": "E#",
-      "sources": {
-        "gambar ss": {
-          "categories": [
-            "#"
-          ],
-          "file_count": 1,
-          "files": [
-            "datasets/data teman/gambar ss/#/E#.jpg"
-          ]
-        }
-      },
-      "shape_status": "cataloged",
-      "shape_name": "F",
-      "fingering": [
-        {
-          "string": 6,
-          "fret": 1,
-          "finger": 1
-        },
-        {
-          "string": 5,
-          "fret": 3,
-          "finger": 3
-        },
-        {
-          "string": 4,
-          "fret": 3,
-          "finger": 4
-        },
-        {
-          "string": 3,
-          "fret": 2,
-          "finger": 2
-        },
-        {
-          "string": 2,
-          "fret": 1,
-          "finger": 1
-        },
-        {
-          "string": 1,
           "fret": 1,
           "finger": 1
         }
@@ -1617,24 +1531,29 @@
       "shape_name": "F#sus2",
       "fingering": [
         {
-          "string": 4,
-          "fret": 4,
-          "finger": 4
-        },
-        {
-          "string": 3,
-          "fret": 1,
+          "string": 5,
+          "fret": 9,
           "finger": 1
         },
         {
+          "string": 4,
+          "fret": 11,
+          "finger": 3
+        },
+        {
+          "string": 3,
+          "fret": 11,
+          "finger": 4
+        },
+        {
           "string": 2,
-          "fret": 2,
-          "finger": 2
+          "fret": 9,
+          "finger": 1
         },
         {
           "string": 1,
-          "fret": 2,
-          "finger": 3
+          "fret": 9,
+          "finger": 1
         }
       ]
     },
@@ -2000,24 +1919,29 @@
       "shape_name": "G#sus2",
       "fingering": [
         {
-          "string": 4,
-          "fret": 6,
-          "finger": 4
-        },
-        {
-          "string": 3,
-          "fret": 3,
+          "string": 5,
+          "fret": 11,
           "finger": 1
         },
         {
+          "string": 4,
+          "fret": 13,
+          "finger": 3
+        },
+        {
+          "string": 3,
+          "fret": 13,
+          "finger": 4
+        },
+        {
           "string": 2,
-          "fret": 4,
-          "finger": 2
+          "fret": 11,
+          "finger": 1
         },
         {
           "string": 1,
-          "fret": 4,
-          "finger": 3
+          "fret": 11,
+          "finger": 1
         }
       ]
     },

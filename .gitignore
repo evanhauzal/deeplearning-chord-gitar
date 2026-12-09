@@ -20,3 +20,6 @@ env/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Duplicate local drop folder (runtime assets already staged in PANDUAN CHORD/)
+GuitarVision_v2_web_ready/

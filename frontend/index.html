@@ -1,31 +1,224 @@
 <!doctype html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#11191b"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310191b'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='43' fill='%23dcb26f'%3E%E2%97%88%3C/text%3E%3C/svg%3E"><title>GuitarVision · Acoustic Studio</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guide.css"></head>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#111918">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111918'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='43' fill='%23ddb36f'%3E%E2%97%88%3C/text%3E%3C/svg%3E">
+  <title>GuitarVision · Acoustic Studio</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/guide.css">
+</head>
 <body>
-<div class="grain"></div><div class="shell">
-  <header class="topbar"><div class="brand"><div class="brand-mark">◈</div><div><strong>GUITAR<span>VISION</span></strong><small>ACOUSTIC STUDIO / LIVE LAB</small></div></div><div class="top-right"><div class="server-state"><span class="status-dot" id="server-dot"></span><span id="server-status">Menghubungkan server…</span></div><div class="backend-settings"><label for="backend-url">Backend URL</label><input id="backend-url" type="url" inputmode="url" autocomplete="url" aria-label="Backend URL"><button id="backend-connect" type="button">Hubungkan</button><button id="backend-reset" type="button">Reset</button></div><span class="version">V 1.0</span></div></header>
+<div class="grain"></div>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">◈</div>
+      <div><strong>GUITAR<span>VISION</span></strong><small>ACOUSTIC STUDIO / LIVE LAB</small></div>
+    </div>
+    <div class="top-right">
+      <div class="server-state"><span class="status-dot" id="server-dot"></span><span id="server-status">Menghubungkan server…</span></div>
+      <div class="backend-settings">
+        <label for="backend-url">Backend URL</label>
+        <input id="backend-url" type="url" inputmode="url" autocomplete="url" aria-label="Backend URL">
+        <button id="backend-connect" type="button">Hubungkan</button>
+        <button id="backend-reset" type="button">Reset</button>
+      </div>
+      <span class="version">V 2.0</span>
+    </div>
+  </header>
+
   <main>
-    <div class="eyebrow"><span class="line"></span> STUDIO SESSION <span class="session-id">01 / 03</span></div>
-    <div class="hero"><div><h1>Dengar. Pahami.<br><em>Mainkan.</em></h1><p>Satu ruang untuk menyetem, mempelajari posisi jari, dan mengenali akor gitar secara langsung.</p></div><div class="hero-art" aria-hidden="true"><div class="hero-ring r1"></div><div class="hero-ring r2"></div><div class="hero-ring r3"></div><div class="hero-center">♪</div><span class="orbit-label">440 Hz</span></div></div>
-    <nav class="stepper" aria-label="Tahapan latihan"><button class="step active" data-step="1"><span class="step-index">01</span><span class="step-text"><b>Koreksi Stem</b><small>Setel senar gitar</small></span><span class="step-arrow">↗</span></button><button class="step" data-step="2"><span class="step-index">02</span><span class="step-text"><b>Panduan Fret</b><small>Pelajari posisi jari</small></span><span class="step-arrow">↗</span></button><button class="step" data-step="3"><span class="step-index">03</span><span class="step-text"><b>Deteksi Multimodal</b><small>Mulai bermain</small></span><span class="step-arrow">↗</span></button></nav>
+    <div class="eyebrow"><span class="line"></span> STUDIO SESSION <span class="session-id">01 / 02</span></div>
+
+    <div class="hero" id="hero-banner">
+      <div>
+        <h1>Dengar. Pahami.<br><em>Mainkan.</em></h1>
+        <p>Setel senar gitar, ikuti panduan jari Overlay v2 langsung di atas leher gitar, dan uji petikan Anda dengan deteksi akor audio–visual.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-ring r1"></div>
+        <div class="hero-ring r2"></div>
+        <div class="hero-ring r3"></div>
+        <div class="hero-center">♪</div>
+        <span class="orbit-label">440 Hz</span>
+      </div>
+    </div>
+
+    <nav class="stepper stepper-2" aria-label="Tahapan latihan">
+      <button class="step active" data-step="1"><span class="step-index">01</span><span class="step-text"><b>Koreksi Stem</b><small>Setel enam senar standar EADGBE</small></span><span class="step-arrow">↗</span></button>
+      <button class="step" data-step="2"><span class="step-index">02</span><span class="step-text"><b>Panduan &amp; Deteksi Live</b><small>Overlay v2 + pengenalan akor audio–visual</small></span><span class="step-arrow">↗</span></button>
+    </nav>
+
     <div id="alert" class="alert hidden" role="alert"></div>
-    <section class="stage" id="stage-1"><div class="section-heading"><div><div class="kicker">TAHAP 01 · PERSIAPAN</div><h2>Mulai dari nada yang <em>tepat.</em></h2><p>Petik satu senar kosong pada satu waktu. Tunggu nada stabil sebelum melanjutkan.</p></div><span class="section-icon">01 / TUNER</span></div>
-      <div class="tuner-layout"><div class="panel tuner-main"><div class="panel-top"><span class="panel-label">TUNER / STANDARD EADGBE</span><span id="mic-indicator" class="pill neutral">● Mikrofon belum aktif</span></div><div class="selected-note"><small>SENAR TERPILIH</small><div id="tuner-note">E<span>2</span></div><div id="tuner-target">TARGET 82.41 Hz</div></div><div class="gauge"><div class="gauge-track"><div class="gauge-center"></div><div class="gauge-needle" id="needle"></div></div><div class="gauge-scale"><span>−50</span><span>−25</span><span>0</span><span>+25</span><span>+50</span></div></div><div class="tuner-readout"><div><small>FREKUENSI</small><strong id="frequency">— <span>Hz</span></strong></div><div><small>SELISIH</small><strong id="cents">— <span>cent</span></strong></div></div><div id="tune-message" class="tune-message">Aktifkan mikrofon dan petik senar E2.</div><button class="btn btn-outline" id="start-tuner">◉ &nbsp; Aktifkan Mikrofon</button></div>
-      <div class="panel strings-panel"><div class="panel-top"><span class="panel-label">ENAM SENAR</span><span id="string-count" class="small-muted">0 / 6 pas</span></div><div id="string-list" class="string-list"></div><div class="tip"><span>✦</span><p><b>Tips stem</b><br>Redam senar lain agar pembacaan frekuensi lebih akurat.</p></div></div></div><div class="stage-actions"><button class="btn btn-ghost" id="skip-tuner">Lewati Jika Sudah Terstem ↗</button><button class="btn btn-primary" id="next-fret">Lanjut ke Panduan Fret <span>→</span></button></div></section>
-    <section class="stage hidden" id="stage-2">
-      <div class="section-heading"><div><div class="kicker">TAHAP 02 · EKSPLORASI</div><h2>Temukan bentuk <em>akormu.</em></h2><p>Pilih akor dan lihat posisi jari langsung di atas leher gitar melalui kamera.</p></div><span class="section-icon">02 / FRETBOARD</span></div>
-      <div class="guide-layout">
-        <div class="panel chord-browser"><div class="panel-top"><span class="panel-label">KATALOG AKOR</span><span class="small-muted">39 bentuk</span></div><div class="search-wrap"><span>⌕</span><input type="search" id="chord-search" placeholder="Cari akor, mis. Am atau F#…" aria-label="Cari akor"></div><div id="filters" class="filters"></div><div id="chord-list" class="chord-list"></div></div>
-        <div class="guide-right">
-          <div class="panel guide-camera-panel">
-            <div class="panel-top"><span class="panel-label"><span class="live-dot"></span> PANDUAN KAMERA / TANPA CERMIN</span><span id="guide-indicator" class="pill neutral">● Kamera belum aktif</span></div>
-            <div class="guide-video-wrap"><video id="guide-video" autoplay playsinline muted></video><canvas id="guide-overlay" width="640" height="480" aria-label="Titik posisi jari di leher gitar"></canvas><div id="guide-placeholder" class="camera-placeholder"><span>▣</span><b>Leher gitar secara langsung</b><small>Aktifkan kamera; nut dan fret akan dicari otomatis</small></div></div>
-            <div class="guide-status" id="guide-status" role="status">Mode otomatis akan mencari nut dan fret. Kalibrasi 4 titik tersedia sebagai cadangan.</div>
-            <div class="guide-controls"><button class="btn btn-outline" id="guide-activate">◉ &nbsp; Aktifkan Kamera</button><button class="btn btn-outline" id="guide-auto" disabled>◎ &nbsp; Mode Otomatis</button><button class="btn btn-primary" id="guide-calibrate" disabled>✛ &nbsp; Kalibrasi 4 Titik</button></div>
-            <p class="guide-help" id="guide-help">Mode otomatis memakai YOLO Pose untuk mencari nut/fret dan optical flow untuk mengikuti gitar. Jika belum terkunci, gunakan kalibrasi dengan urutan: <b>nut senar 6</b> → <b>nut senar 1</b> → <b>fret 4 senar 6</b> → <b>fret 4 senar 1</b>. Jauhkan tangan sampai panduan stabil.</p>
-          </div>
-          <div class="panel chord-detail"><div class="panel-top"><span class="panel-label">DIAGRAM REFERENSI</span><span class="pill amber">● STANDARD TUNING</span></div><div class="chord-title"><div><small>AKOR PILIHAN</small><h3 id="chord-name">A Major</h3><span id="chord-category" class="category-tag">MAJOR</span></div><div class="chord-glyph">♬</div></div><div class="fretboard-wrap"><div class="fretboard-caption">SENAR 6 <span>← ARAH GENJRENG →</span> SENAR 1</div><div id="fretboard" class="fretboard"></div><div class="fretboard-legend"><span><b class="legend-dot"></b> Posisi jari</span><span><b>O</b> Senar terbuka</span><span><b>X</b> Jangan dipetik</span></div></div><div class="notes-card"><div><small>NADA PENYUSUN</small><div id="chord-notes" class="notes"></div></div><div><small>PETUNJUK</small><p id="chord-instructions"></p></div></div><div class="finger-key">JARI &nbsp; <b>1</b> Telunjuk &nbsp; <b>2</b> Tengah &nbsp; <b>3</b> Manis &nbsp; <b>4</b> Kelingking</div></div>
+
+    <section class="stage" id="stage-1">
+      <div class="section-heading">
+        <div>
+          <div class="kicker">TAHAP 01 · PERSIAPAN</div>
+          <h2>Mulai dari nada yang <em>tepat.</em></h2>
+          <p>Petik satu senar kosong pada satu waktu. Tunggu nada stabil sebelum melanjutkan.</p>
         </div>
-      </div><div class="stage-actions"><button class="btn btn-ghost" data-back="1">← Cek Ulang Stem</button><button class="btn btn-primary" id="start-practice">Mulai Latihan &amp; Deteksi Multimodal <span>→</span></button></div>
+        <span class="section-icon">01 / TUNER</span>
+      </div>
+      <div class="tuner-layout">
+        <div class="panel tuner-main">
+          <div class="panel-top"><span class="panel-label">TUNER / STANDARD EADGBE</span><span id="mic-indicator" class="pill neutral">● Mikrofon belum aktif</span></div>
+          <div class="selected-note"><small>SENAR TERPILIH</small><div id="tuner-note">E<span>2</span></div><div id="tuner-target">TARGET 82.41 Hz</div></div>
+          <div class="gauge"><div class="gauge-track"><div class="gauge-center"></div><div class="gauge-needle" id="needle"></div></div><div class="gauge-scale"><span>−50</span><span>−25</span><span>0</span><span>+25</span><span>+50</span></div></div>
+          <div class="tuner-readout"><div><small>FREKUENSI</small><strong id="frequency">— <span>Hz</span></strong></div><div><small>SELISIH</small><strong id="cents">— <span>cent</span></strong></div></div>
+          <div id="tune-message" class="tune-message">Aktifkan mikrofon dan petik senar E2.</div>
+          <button class="btn btn-outline" id="start-tuner">◉ &nbsp; Aktifkan Mikrofon</button>
+        </div>
+        <div class="panel strings-panel">
+          <div class="panel-top"><span class="panel-label">ENAM SENAR</span><span id="string-count" class="small-muted">0 / 6 pas</span></div>
+          <div id="string-list" class="string-list"></div>
+          <div class="tip"><span>✦</span><p><b>Tips stem</b><br>Redam senar lain agar pembacaan frekuensi lebih akurat.</p></div>
+        </div>
+      </div>
+      <div class="stage-actions">
+        <button class="btn btn-ghost" id="skip-tuner">Lewati Jika Sudah Terstem ↗</button>
+        <button class="btn btn-primary" id="next-fret">Lanjut ke Panduan &amp; Deteksi Live <span>→</span></button>
+      </div>
     </section>
-    <section class="stage hidden" id="stage-3"><div class="section-heading"><div><div class="kicker">TAHAP 03 · LIVE SESSION</div><h2>Mainkan. Kami akan <em>mendengarkan.</em></h2><p>Arahkan kamera ke fretboard, lalu genjreng gitar. Prediksi muncul setelah klip 1 detik tertangkap.</p></div><span class="section-icon">03 / LIVE AI</span></div><div class="practice-layout"><div class="panel camera-panel"><div class="panel-top"><span class="panel-label"><span class="live-dot"></span> CAMERA FEED / TANPA MIRROR</span><span id="camera-indicator" class="pill neutral">● Kamera belum aktif</span></div><div class="camera-view"><video id="camera" autoplay playsinline muted></video><div class="camera-guides"><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><div class="guide-line"></div><span>POSISIKAN FRETBOARD DI AREA INI</span></div><div id="camera-placeholder" class="camera-placeholder"><span>▣</span><b>Preview kamera</b><small>Aktifkan kamera & mikrofon untuk mulai</small></div></div><div class="camera-bottom"><span>● AUDIO INPUT</span><div class="volume-track"><div id="volume-fill"></div></div><span id="volume-text">0%</span></div><button class="btn btn-outline" id="activate-live">◉ &nbsp; Aktifkan Kamera &amp; Mikrofon</button></div><div class="results-column"><div class="panel target-panel"><div class="panel-top"><span class="panel-label">TARGET AKOR</span><span class="small-muted">DARI PANDUAN FRET ↗</span></div><div class="target-name" id="target-name">A Major</div><div id="match-badge" class="match-badge waiting">Menunggu petikan gitar…</div></div><div class="panel result-panel"><div class="panel-top"><span class="panel-label">PREDIKSI MODEL</span><span class="pill amber">MOBILENETV3 + AUDIO CNN</span></div><small>TOP-1 CHORD</small><div class="prediction-name" id="prediction-name">—</div><div class="confidence-heading"><span>TINGKAT KEYAKINAN</span><b id="confidence-text">—</b></div><div class="confidence-track"><div id="confidence-fill"></div></div><div class="result-divider"></div><div class="panel-top"><span class="panel-label">TOP-3 KEMUNGKINAN</span><span id="latency">— ms</span></div><div id="top3" class="top3"><span class="small-muted">Belum ada prediksi. Petik akor target untuk mulai.</span></div></div></div></div><div class="stage-actions"><button class="btn btn-ghost" data-back="1">← Cek Ulang Stem</button><button class="btn btn-outline" data-back="2">← Ganti Target Akor</button></div></section>
-  </main><footer><div class="brand footer-brand"><div class="brand-mark">◈</div><strong>GUITAR<span>VISION</span></strong></div><span>DISETEM DENGAN PRESISI. DIMAINKAN DENGAN HATI.</span><span>© ACOUSTIC STUDIO</span></footer></div><script src="/app.js" defer></script><script src="/guide.js" defer></script></body></html>
+
+    <section class="stage hidden" id="stage-2">
+      <div class="section-heading compact-heading">
+        <div>
+          <div class="kicker">TAHAP 02 · LIVE PRACTICE</div>
+          <h2>Ikuti panduannya. <em>Mainkan langsung.</em></h2>
+        </div>
+        <span class="section-icon">02 / OVERLAY V2 + AI</span>
+      </div>
+
+      <div class="practice-studio-layout">
+        <div class="practice-left">
+          <div class="panel chord-browser compact-panel">
+            <div class="panel-top"><span class="panel-label">KATALOG AKOR</span><span id="chord-count" class="small-muted">39 bentuk</span></div>
+            <div class="search-wrap compact-search"><span>⌕</span><input type="search" id="chord-search" placeholder="Cari akor, mis. Am, F#sus2…" aria-label="Cari akor"></div>
+            <div id="filters" class="filters"></div>
+            <div id="chord-list" class="chord-list compact-chord-list"></div>
+          </div>
+
+          <div class="panel chord-detail compact-panel">
+            <div class="panel-top"><span class="panel-label">DIAGRAM REFERENSI</span><span class="pill amber">STANDARD</span></div>
+            <div class="chord-title compact-chord-title">
+              <div><small>AKOR PILIHAN</small><h3 id="chord-name">A Major</h3><span id="chord-category" class="category-tag">MAJOR</span></div>
+              <div class="chord-glyph">♬</div>
+            </div>
+            <div class="fretboard-wrap compact-fretboard-wrap">
+              <div class="fretboard-caption">↓ GENJRENG (S6 → S1) <span>NUT &amp; FRET →</span></div>
+              <div id="fretboard" class="fretboard compact-fretboard"></div>
+              <div class="fretboard-legend"><span><b class="legend-dot"></b> Jari</span><span><b>O</b> Open</span><span><b>X</b> Mute</span></div>
+            </div>
+            <div class="notes-card compact-notes-card">
+              <div><small>NADA</small><div id="chord-notes" class="notes"></div></div>
+              <div><small>PETUNJUK</small><p id="chord-instructions"></p></div>
+            </div>
+            <div class="finger-key"><b>1</b> Telunjuk · <b>2</b> Tengah · <b>3</b> Manis · <b>4</b> Kelingking</div>
+          </div>
+        </div>
+
+        <div class="practice-center">
+          <div class="panel guide-camera-panel compact-panel">
+            <div class="panel-top camera-panel-top">
+              <span class="panel-label"><span class="live-dot"></span> KAMERA &amp; OVERLAY LIVE</span>
+              <div class="camera-status-pills">
+                <span id="guide-mode-pill" class="pill amber">AUTO · V2</span>
+                <span id="guide-indicator" class="pill neutral">● Kamera &amp; mic belum aktif</span>
+              </div>
+            </div>
+
+            <div class="guide-video-wrap">
+              <video id="guide-video" autoplay playsinline muted></video>
+              <canvas id="guide-overlay" width="640" height="480" aria-label="Titik posisi jari di leher gitar"></canvas>
+              <div id="cam-reticle" class="cam-reticle hidden" aria-hidden="true">
+                <div class="reticle-top">
+                  <span id="reticle-pill" class="reticle-pill">Arahkan leher gitar ke dalam batas sudut</span>
+                  <span id="reticle-telemetry" class="reticle-telemetry">Nut 0/1 · Fret 0/4</span>
+                </div>
+                <div class="reticle-safe-box">
+                  <span class="reticle-corner tl"></span>
+                  <span class="reticle-corner tr"></span>
+                  <span class="reticle-corner bl"></span>
+                  <span class="reticle-corner br"></span>
+                  <div class="reticle-guide-band">
+                    <div class="reticle-fret-zone"><span>AREA FRET 1–7</span><small>Sejajarkan leher gitar di zona ini (tanpa cermin)</small></div>
+                    <div id="reticle-nut-zone" class="reticle-nut-zone"><span>NUT</span><small>+ sedikit headstock</small></div>
+                  </div>
+                </div>
+              </div>
+              <div id="guide-placeholder" class="camera-placeholder">
+                <span class="empty-guide-icon">▣</span>
+                <b>Kamera &amp; Mikrofon Siap Diaktifkan</b>
+                <small>Posisikan leher gitar <b>medium close-up</b> dari nut hingga fret 7–12 (tanpa cermin), lalu aktifkan kamera.</small>
+                <div class="empty-guide-steps">
+                  <div class="empty-step"><strong>01 · POSISI</strong>Nut s/d fret 7–12 terlihat jelas</div>
+                  <div class="empty-step"><strong>02 · OVERLAY</strong>Titik jari 1–4 menempel di fretboard</div>
+                  <div class="empty-step"><strong>03 · PETIK</strong>Audio + frame dinilai AI otomatis</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="camera-bottom">
+              <span>● AUDIO INPUT</span>
+              <div class="volume-track"><div id="volume-fill"></div></div>
+              <span id="volume-text">0%</span>
+            </div>
+
+            <div class="guide-status" id="guide-status" role="status">Overlay v2 akan mencari nut dan fret secara otomatis. Kalibrasi 4 titik tersedia sebagai cadangan.</div>
+
+            <div class="guide-controls">
+              <button class="btn btn-primary" id="activate-live">◉ &nbsp; Aktifkan Kamera &amp; Mikrofon</button>
+              <button class="btn btn-secondary btn-mode-active" id="guide-auto" disabled>◎ &nbsp; Mode Otomatis</button>
+              <button class="btn btn-secondary" id="guide-calibrate" disabled>✛ &nbsp; Kalibrasi 4 Titik</button>
+            </div>
+
+            <label class="toggle-check"><input type="checkbox" id="hide-on-touch"> Sembunyikan titik overlay saat jari menekan fretboard</label>
+          </div>
+        </div>
+
+        <div class="practice-right">
+          <div class="panel target-panel compact-panel">
+            <div class="panel-top"><span class="panel-label">TARGET AKOR</span><span id="target-state-pill" class="pill neutral">STANDBY</span></div>
+            <div class="target-name compact-target-name" id="target-name">A Major</div>
+            <div id="match-badge" class="match-badge standby">Aktifkan kamera &amp; mikrofon, lalu petik akor target…</div>
+            <p class="target-subnote" id="target-subnote">Pilih akor di katalog kiri untuk memindah target overlay dan evaluasi AI.</p>
+          </div>
+
+          <div class="panel result-panel compact-panel">
+            <div class="panel-top"><span class="panel-label">PREDIKSI MODEL</span><span class="pill amber">MOBILENETV3 + AUDIO</span></div>
+            <small>TOP-1 CHORD</small>
+            <div class="prediction-name compact-prediction-name is-empty" id="prediction-name">—</div>
+            <div class="confidence-heading"><span>TINGKAT KEYAKINAN</span><b id="confidence-text">—</b></div>
+            <div class="confidence-track"><div id="confidence-fill"></div></div>
+            <div class="result-divider compact-divider"></div>
+            <div class="panel-top"><span class="panel-label">TOP-3 KEMUNGKINAN</span><span id="latency" class="latency-pill">— ms</span></div>
+            <div id="top3" class="top3"><span class="small-muted">Belum ada prediksi. Petik akor target untuk mulai.</span></div>
+          </div>
+
+          <div class="panel tip-panel compact-panel">
+            <div class="panel-top"><span class="panel-label">PANDUAN POSISI</span></div>
+            <p class="guide-help compact-help" id="guide-help">Posisikan gitar <b>medium close-up</b> (terlihat nut sampai fret 7–12, tanpa cermin). Jika mode otomatis belum terkunci, tekan <b>Kalibrasi 4 Titik</b> lalu klik: <b>nut S6 → nut S1 → fret 4 S6 → fret 4 S1</b>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-actions">
+        <button class="btn btn-ghost" data-back="1">← Cek Ulang Stem</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand footer-brand"><div class="brand-mark">◈</div><strong>GUITAR<span>VISION</span></strong></div>
+    <span>DISETEM DENGAN PRESISI. DIMAINKAN DENGAN HATI.</span>
+    <span>© ACOUSTIC STUDIO</span>
+  </footer>
+</div>
+
+<script src="/app.js" defer></script>
+<script src="/guide.js" defer></script>
+</body>
+</html>

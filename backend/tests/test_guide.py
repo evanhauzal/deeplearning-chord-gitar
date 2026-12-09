@@ -7,7 +7,10 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from backend.main import app
-from backend.services.guide_service import GuideSession
+from backend.services.guide_service import FretLine, GuideSession, _filter_false_nuts
+from backend.services.multimodal_service import SAMPLE_RATE
+
+client = TestClient(app)
 
 
 @pytest.fixture
@@ -45,7 +48,7 @@ def test_websocket_guide_requires_calibration_and_rejects_invalid(neck_image):
     frame, corners = neck_image
     out = io.BytesIO()
     frame.save(out, format="JPEG")
-    with TestClient(app).websocket_connect("/ws/fret-guide") as ws:
+    with client.websocket_connect("/ws/fret-guide") as ws:
         message = {"type": "frame", "mode": "manual", "chord": "C_maj",
                    "image": base64.b64encode(out.getvalue()).decode()}
         ws.send_json(message)
@@ -55,7 +58,6 @@ def test_websocket_guide_requires_calibration_and_rejects_invalid(neck_image):
         assert result["registered"] is False and "Kalibrasi gagal" in result["status"]
         ws.send_json({**message, "corners": corners})
         result = ws.receive_json()
-        # Guard asli menunggu beberapa frame fretboard bersih sebelum menampilkan titik.
         for _ in range(4):
             if result["registered"]:
                 break
@@ -79,7 +81,7 @@ def test_auto_lock_is_visible_while_pixel_verification_recovers(neck_image):
     frame, corners = neck_image
 
     class LockedAuto:
-        tracker = None  # YOLO grid tetap berguna ketika tracker sumber gagal dibuat.
+        tracker = None
         evidence = None
 
         def update_grid(self, _frame):
@@ -90,9 +92,52 @@ def test_auto_lock_is_visible_while_pixel_verification_recovers(neck_image):
     guide.auto = LockedAuto()
     result = guide.process(frame, "C_maj", mode="auto")
     assert result["registered"] is True
-    assert result["verification"] == "geometry"
+    assert result["verification"] == "taper_v2"
     assert result["reason"] == "ready"
     assert result["timing_ms"]["total"] >= 0
+
+
+def test_overlay_v2_taper_projection_and_touch_toggle(neck_image):
+    frame, _ = neck_image
+    # Leher trapesium (melebar di fret 4) agar proyeksi fret tinggi (9..13) masih masuk frame 480x360.
+    grid = np.float32([[40, 110], [40, 240], [180, 102], [180, 248]])
+
+    class MockOverlayV2:
+        tau = 0.14
+        last_reason = "ok"
+        fingering = ()
+
+        def update(self, _frame):
+            return None, grid
+
+    class MockTouchGuard:
+        def __init__(self, touching=True):
+            self.touching = touching
+
+        def reset(self):
+            pass
+
+        def update(self, *_args):
+            return self.touching
+
+    guide = GuideSession(automatic=True, detector=False, hand_guard=True, hide_on_touch=False)
+    guide.detector = object()
+    guide.auto = MockOverlayV2()
+    guide.hand_guard = MockTouchGuard(touching=True)
+
+    # Dalam mode latihan gabungan (hide_on_touch=False), titik tetap tampil saat jari menempel.
+    res_shown = guide.process(frame, "Fs_sus", mode="auto", hide_on_touch=False)
+    assert res_shown["registered"] is True
+    assert res_shown["touching"] is True
+    assert res_shown["tau"] == 0.14
+    assert len(res_shown["points"]) == 5  # F#sus2 = x9 11 11 9 9 (5 senar ditekan)
+    assert all(p["fret"] in (9, 11) for p in res_shown["points"])
+
+    # Jika hide_on_touch=True, overlay disembunyikan saat touching=True namun status tetap tercatat.
+    res_hidden = guide.process(frame, "Fs_sus", mode="auto", hide_on_touch=True)
+    assert res_hidden["registered"] is False
+    assert res_hidden["touching"] is True
+    assert res_hidden["reason"] == "playing_area_blocked"
 
 
 def test_manual_mode_is_not_hidden_by_playing_area_guard(neck_image):
@@ -122,3 +167,46 @@ def test_web_frame_bridge_tracks_motion_when_keyframe_tracker_misses(neck_image)
     assert recovered["reason"] == "recovery"
     movement = (recovered["points"][0]["x"] - initial["points"][0]["x"]) * 480
     assert abs(movement - 12) < 2
+
+
+def test_websocket_practice_combined_guide_and_audio(neck_image):
+    frame, corners = neck_image
+    out = io.BytesIO()
+    frame.save(out, format="JPEG")
+    silent_pcm = base64.b64encode((np.zeros(SAMPLE_RATE, dtype=np.int16)).tobytes()).decode()
+
+    with client.websocket_connect("/ws/practice") as ws:
+        ws.send_json({"type": "target", "target": "Bs_maj"})
+        assert ws.receive_json()["type"] == "error"
+
+        ws.send_json({"type": "target", "target": "A_sus2", "mode": "manual", "hide_on_touch": False})
+        ws.send_json({
+            "type": "frame",
+            "chord": "A_sus2",
+            "mode": "manual",
+            "hide_on_touch": False,
+            "corners": corners,
+            "image": base64.b64encode(out.getvalue()).decode(),
+        })
+        guide_msg = ws.receive_json()
+        assert guide_msg["type"] == "guide"
+        assert guide_msg["registered"] is True
+        assert [(p["string"], p["fret"]) for p in guide_msg["points"]] == [(4, 2), (3, 2)]
+
+        ws.send_json({"type": "audio", "sample_rate": SAMPLE_RATE, "audio": silent_pcm})
+        level_msg = ws.receive_json()
+        assert level_msg["type"] == "level"
+
+
+def test_filter_false_nuts_rejects_misclassified_interior_fret():
+    def line(x, score=0.7):
+        pts = np.column_stack([np.full(6, float(x)), np.linspace(120.0, 220.0, 6)])
+        return FretLine(pts, score)
+
+    real_nut = line(460, 0.85)
+    fake_nut = line(360, 0.45)  # misclassified fret 2
+    frets = [line(410, 0.56), line(315, 0.67), line(275, 0.78), line(240, 0.70), line(210, 0.57)]
+    kept = _filter_false_nuts([fake_nut, real_nut], frets)
+    assert kept == [real_nut]
+    assert _filter_false_nuts([fake_nut], frets) == []
+

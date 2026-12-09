@@ -96,10 +96,10 @@ CHORDS = {
     "Asus2": ChordShape("Asus2", (None, 0, (2, 1), (2, 2), 0, 0)),
     "Bsus2": ChordShape("Bsus2", (None, (2, 1), (4, 3), (4, 4), (2, 1), (2, 1)), (5, 1)),
     "C#sus2": ChordShape("C#sus2", (None, (4, 1), (6, 3), (6, 4), (4, 1), (4, 1)), (5, 1)),
-    "D#sus2": ChordShape("D#sus2", ((6, 1), (8, 3), (8, 4), (8, 2), (6, 1), (6, 1)), (6, 1)),
-    "F#sus2": ChordShape("F#sus2", (None, None, (4, 4), (1, 1), (2, 2), (2, 3))),
+    "D#sus2": ChordShape("D#sus2", (None, (6, 1), (8, 3), (8, 4), (6, 1), (6, 1)), (5, 1)),
+    "F#sus2": ChordShape("F#sus2", (None, (9, 1), (11, 3), (11, 4), (9, 1), (9, 1)), (5, 1)),
     "Gsus2": ChordShape("Gsus2", ((3, 2), 0, 0, 0, (3, 3), (3, 4))),
-    "G#sus2": ChordShape("G#sus2", (None, None, (6, 4), (3, 1), (4, 2), (4, 3))),
+    "G#sus2": ChordShape("G#sus2", (None, (11, 1), (13, 3), (13, 4), (11, 1), (11, 1)), (5, 1)),
     # Sus4 (8)
     "Asus4": ChordShape("Asus4", (None, 0, (2, 1), (2, 2), (3, 3), 0)),
     "Bsus4": ChordShape("Bsus4", (None, (2, 1), (4, 2), (4, 3), (5, 4), (2, 1)), (5, 1)),
@@ -112,7 +112,6 @@ CHORDS = {
 }
 
 CHORD_ALIASES = {
-    "b#": "C", "e#": "F",
     "db": "C#", "eb": "D#", "gb": "F#", "ab": "G#", "bb": "A#",
     "asus": "Asus4", "bsus": "Bsus4", "csus": "Csus4",
     "dsus": "Dsus4", "esus": "Esus4", "fsus": "Fsus4", "gsus": "Gsus4",

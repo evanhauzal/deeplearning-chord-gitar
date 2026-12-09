@@ -1,0 +1,14 @@
+{
+  "name": "v2_all_de2_r4",
+  "params": {
+    "relax_indexed_wires": true,
+    "nut_axis_and_endpoint_refine": true,
+    "taper_aware_homography": true,
+    "direct_taper_marks": true,
+    "tracker_v2": true,
+    "nutless_fallback": true,
+    "crop_refine": true,
+    "detect_every": 2,
+    "refresh_every": 4
+  }
+}

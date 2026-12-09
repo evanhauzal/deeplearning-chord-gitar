@@ -1,8 +1,8 @@
 # GuitarVision · Acoustic Studio
 
-Aplikasi web tiga tahap: **Koreksi Stem → Panduan Fret → Deteksi Akor Audio–Visual**. Browser menangkap perangkat, backend FastAPI memproses audio/gambar secara lokal. Pemrosesan tidak mengirim data ke layanan eksternal.
+Aplikasi web dua tahap terpadu: **Koreksi Stem → Panduan Overlay v2 & Deteksi Akor Audio–Visual**. Browser menangkap perangkat, backend FastAPI memproses audio/gambar secara lokal. Pemrosesan tidak mengirim data ke layanan eksternal.
 
-Di **Tahap 2**, kamera menyala setelah izin browser diberikan. Mode otomatis memakai model YOLO Pose ONNX dari `PANDUAN CHORD/` untuk mendeteksi nut dan kawat fret, lalu optical flow mengikuti gerakan gitar dan melakukan deteksi ulang bila kunci hilang. Adapter web menambahkan tracking antarfame untuk menjembatani jeda JPEG/WebSocket serta grace period singkat agar panduan tidak berkedip akibat satu frame gagal; overlay tetap disembunyikan jika framing/geometri tidak aman atau area permainan tertutup. Jika kondisi kamera belum dapat dideteksi, tekan **Kalibrasi 4 Titik** dan klik berurutan: nut senar 6, nut senar 1, fret 4 senar 6, fret 4 senar 1; tombol **Mode Otomatis** mengembalikan pencarian otomatis. Kamera tidak dicerminkan. Panduan menunjukkan target posisi, tetapi tidak mengklaim telah memverifikasi bahwa jari benar-benar menekan senar dengan benar. Diagram statis tetap tersedia sebagai referensi.
+Di **Tahap 2**, kamera dan mikrofon bekerja bersama di satu layar latihan (`WS /ws/practice`). Mode otomatis memakai **Overlay v2** (`YOLO Pose v2` `full_s_adamw_base/weights/best.pt` + *taper-aware homography* `v2_all_de2_r4` dari `PANDUAN CHORD/scripts/v2/overlay_v2.py`, dengan fallback ONNX/manual 4 titik) untuk mendeteksi nut dan kawat fret, lalu optical flow mengikuti gerakan gitar. Secara default di mode latihan gabungan, titik panduan tetap tampil saat jari menyentuh fretboard agar dapat dipetik dan dideteksi model multimodal secara bersamaan (tersedia opsi toggle untuk menyembunyikannya saat sentuhan terdeteksi). Jika kondisi kamera belum dapat dideteksi, tekan **Kalibrasi 4 Titik** dan klik berurutan: nut senar 6, nut senar 1, fret 4 senar 6, fret 4 senar 1; tombol **Mode Otomatis** mengembalikan pencarian otomatis. Kamera tidak dicerminkan, dan frame yang masuk ke model multimodal selalu diambil bersih dari `<video>` tanpa overlay. Panduan menunjukkan target posisi, tetapi tidak mengklaim telah memverifikasi bahwa jari benar-benar menekan senar dengan benar. Diagram statis tetap tersedia sebagai referensi.
 
 Pada Windows, backend memprioritaskan GPU melalui ONNX Runtime DirectML (`DmlExecutionProvider`), lalu otomatis memakai CPU jika provider GPU tidak tersedia. Pada sistem lain digunakan CUDA jika tersedia, dengan CPU sebagai fallback. Status panduan menampilkan jumlah kandidat nut/fret saat model belum dapat membentuk grid; arahkan kursor ke teks status untuk melihat provider ONNX dan waktu pemrosesan.
 
@@ -16,7 +16,7 @@ Untuk penyusunan tugas akhir/presentasi, gunakan [draf laporan](docs/LAPORAN_PRO
 
 | Lokasi | Fungsi |
 | --- | --- |
-| `backend/main.py` | REST `/api/strings`, `/api/tuner/analyze`, `/api/chords`, `/api/chords/{label}`, `/api/infer`, `/api/health`; WebSocket `/ws/tuner`, `/ws/fret-guide`, `/ws/recognize` |
+| `backend/main.py` | REST `/api/strings`, `/api/tuner/analyze`, `/api/chords`, `/api/chords/{label}`, `/api/infer`, `/api/health`; WebSocket `/ws/tuner`, `/ws/fret-guide`, `/ws/recognize`, `/ws/practice` |
 | `backend/services/` | Adapter tuner pYIN, peta posisi fret, inferensi checkpoint |
 | `frontend/` | Web statis HTML/CSS/JS responsif; tidak butuh Node.js/build |
 | `guitarvision_stem/`, `PANDUAN CHORD/` | Implementasi sumber, rekaman/uji dan katalog asli, **tidak dipindahkan** |
@@ -89,7 +89,7 @@ Audio pada REST dan WebSocket berupa base64 **PCM16 little-endian mono** dengan 
 
 ### Preprocessing yang dipertahankan
 
-Tuner: audio satu senar kosong diresample ke 16 kHz, pYIN, abaikan 0,3 detik awal, toleransi ±5 cent. Inferensi akor: 22.050 Hz, klip 1 detik, normalisasi puncak/PCM16 dan pemisahan harmonic, log-mel 128×44 (FFT 2048, hop 512, rentang 60–8000 Hz, z-score), chroma CQT 12×44; RGB bilinear 224×224 dengan mean/std ImageNet **tanpa flip**. `label_map_39.json` checkpoint merupakan sumber urutan indeks, bukan urutan alfabet tampilan. Enam senar E2/A2/D3/G3/B3/E4. Pola `_sus` memakai sus4 kecuali C#/D#/G# yang memakai sus2 dari katalog. B# dan E# memakai bentuk enharmonik C dan F. Diagram adalah bentuk panduan, **bukan pemeriksaan posisi jari otomatis**; prediksi tetap bergantung pada domain data pelatihan dan cahaya/penempatan kamera.
+Tuner: audio satu senar kosong diresample ke 16 kHz, pYIN, abaikan 0,3 detik awal, toleransi ±5 cent. Inferensi akor: 22.050 Hz, klip 1 detik, normalisasi puncak/PCM16 dan pemisahan harmonic, log-mel 128×44 (FFT 2048, hop 512, rentang 60–8000 Hz, z-score), chroma CQT 12×44; RGB bilinear 224×224 dengan mean/std ImageNet **tanpa flip**. `label_map_39.json` checkpoint tetap dimuat dengan 39 output untuk kompatibilitas bobot, namun `Bs_maj` (B#) dan `Es_maj` (E#) dihapus dari katalog UI dan di-mask saat inferensi. Enam senar E2/A2/D3/G3/B3/E4. Katalog menampilkan 6 akor `sus2` (`Asus2`, `Bsus2`, `C#sus2`, `D#sus2`, `F#sus2`, `G#sus2`) serta `sus4` (`Asus4`–`Gsus4`); `A_sus2` dan `B_sus2` memetakan target multimodal ke `A_sus` dan `B_sus` tanpa training ulang. Diagram adalah bentuk panduan, **bukan pemeriksaan posisi jari otomatis**; prediksi tetap bergantung pada domain data pelatihan dan cahaya/penempatan kamera.
 
 Urutan indeks label checkpoint (0–38, jangan diurutkan ulang):
 
