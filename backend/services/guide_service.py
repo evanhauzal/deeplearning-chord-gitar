@@ -334,15 +334,16 @@ class GuideSession:
             if inspected is not None:
                 marks = inspected
                 verification = "pixel"
-            elif self.auto is None or self.auto.tracker is None:
-                # Before YOLO has produced two compatible grids, do not invent a
-                # position. Once locked, failed wire/string inspection is treated
-                # as incomplete evidence rather than proof that the grid is bad.
-                return self._waiting(label, issue, started=started, tracking_ms=tracking_ms,
-                                     reason="awaiting_yolo_lock")
+            # A non-null automatic grid has already passed AutoOverlay's
+            # two-frame compatibility check. It remains useful even when the
+            # source keyframe tracker could not initialize; the web frame bridge
+            # can carry it until the next detector re-lock.
 
         guard_started = perf_counter()
-        guard = self._guard()
+        # Manual calibration is an explicit trusted grid. Surface/hand changes
+        # must not make its teaching markers disappear; framing and geometric
+        # validation above still reject unsafe positions.
+        guard = self._guard() if self.mode == "auto" else None
         if guard is not None and guard.update(frame, grid, fingering, monotonic()):
             return self._waiting(
                 label, "Area fret tertutup atau belum stabil. Angkat tangan sebentar agar panduan muncul.",

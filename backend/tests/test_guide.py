@@ -79,7 +79,7 @@ def test_auto_lock_is_visible_while_pixel_verification_recovers(neck_image):
     frame, corners = neck_image
 
     class LockedAuto:
-        tracker = object()
+        tracker = None  # YOLO grid tetap berguna ketika tracker sumber gagal dibuat.
         evidence = None
 
         def update_grid(self, _frame):
@@ -93,6 +93,22 @@ def test_auto_lock_is_visible_while_pixel_verification_recovers(neck_image):
     assert result["verification"] == "geometry"
     assert result["reason"] == "ready"
     assert result["timing_ms"]["total"] >= 0
+
+
+def test_manual_mode_is_not_hidden_by_playing_area_guard(neck_image):
+    frame, corners = neck_image
+
+    class BlockingGuard:
+        def reset(self):
+            pass
+
+        def update(self, *_args):
+            raise AssertionError("manual mode must not call PlayingAreaGuard")
+
+    guide = GuideSession(automatic=False, hand_guard=True)
+    guide.hand_guard = BlockingGuard()
+    result = guide.process(frame, "C_maj", corners, mode="manual")
+    assert result["registered"] is True
 
 
 def test_web_frame_bridge_tracks_motion_when_keyframe_tracker_misses(neck_image):

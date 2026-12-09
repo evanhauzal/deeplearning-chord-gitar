@@ -438,6 +438,30 @@ def nut_support(evidence):
     return max((line.score for line in evidence.lines[0] if agrees_with_nut(grid,line)), default=0.)
 
 
+def transformed_evidence(evidence, matrix):
+    """Map evidence from an augmented view back into camera coordinates."""
+    def mapped(points):
+        points = np.asarray(points, dtype=np.float32)
+        shape = points.shape
+        return cv2.transform(points.reshape(1, -1, 2), matrix)[0].reshape(shape)
+
+    corners = mapped(evidence.corners) if evidence.corners is not None else None
+    anchor = (FretLine(mapped(evidence.anchor.points), evidence.anchor.score)
+              if evidence.anchor is not None else None)
+    lines = (tuple([FretLine(mapped(line.points), line.score) for line in group]
+                   for group in evidence.lines) if evidence.lines is not None else None)
+    return GridEvidence(corners, evidence.corroborated, anchor, lines)
+
+
+def rotated_view_evidence(detector, image, angle):
+    center = ((image.shape[1] - 1) / 2, (image.shape[0] - 1) / 2)
+    rotation = cv2.getRotationMatrix2D(center, angle, 1.0)
+    rotated = cv2.warpAffine(image, rotation, image.shape[1::-1], flags=cv2.INTER_LINEAR,
+                             borderMode=cv2.BORDER_CONSTANT, borderValue=(114, 114, 114))
+    evidence = single_view_evidence(detector, rotated)
+    return transformed_evidence(evidence, cv2.invertAffineTransform(rotation))
+
+
 def detect_evidence(detector, image):
     original = single_view_evidence(detector, image)
     support = nut_support(original)
@@ -451,17 +475,39 @@ def detect_evidence(detector, image):
         result = points.copy()
         result[...,0] = image.shape[1] - 1 - result[...,0]
         return result
-    if flipped.corners is not None and other > .58:
+    best, best_support = original, support
+    if flipped.corners is not None:
         grid = reflect(flipped.corners)
-        if support > .55 and abs(support-other) < .12 and not compatible(original.corners, grid):
+        reflected = GridEvidence(
+            grid, flipped.corroborated,
+            FretLine(reflect(flipped.anchor.points), flipped.anchor.score) if flipped.anchor else None,
+            tuple([FretLine(reflect(line.points), line.score) for line in group] for group in flipped.lines),
+        )
+        if support > .55 and other > .55 and abs(support-other) < .12 and not compatible(original.corners, grid):
             return GridEvidence(None)
-        if other > support:
-            groups = tuple([FretLine(reflect(line.points), line.score) for line in group] for group in flipped.lines)
-            anchor = FretLine(reflect(flipped.anchor.points), flipped.anchor.score) if flipped.anchor else None
-            return GridEvidence(grid, flipped.corroborated, anchor, groups)
-    if original.corners is not None and support < .50:
-        return GridEvidence(None, anchor=original.anchor)
-    return original
+        if other > best_support:
+            best, best_support = reflected, other
+
+    # Pose training is strongest near horizontal. When the ordinary/mirrored
+    # views are weak, normalize a diagonal neck before inference and map every
+    # keypoint back. Cache the successful sign for later re-locks.
+    preferred = getattr(detector, "preferred_angle", None)
+    angles = ([preferred] if preferred in (-32, 32) else []) + [a for a in (-32, 32) if a != preferred]
+    if best_support < .58:
+        for angle in angles:
+            rotated = rotated_view_evidence(detector, image, angle)
+            rotated_support = nut_support(rotated)
+            if rotated_support > best_support:
+                best, best_support = rotated, rotated_support
+                detector.preferred_angle = angle
+            if best_support >= .62:
+                break
+
+    # AutoOverlay still requires two compatible frames, so moderate confidence
+    # is enough here; geometric consistency supplies the second safety gate.
+    if best.corners is not None and best_support >= .36:
+        return best
+    return GridEvidence(None, anchor=best.anchor)
 
 
 def detect_grid(detector, image):

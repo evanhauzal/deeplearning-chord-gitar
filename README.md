@@ -6,6 +6,8 @@ Di **Tahap 2**, kamera menyala setelah izin browser diberikan. Mode otomatis mem
 
 Pada Windows, backend memprioritaskan GPU melalui ONNX Runtime DirectML (`DmlExecutionProvider`), lalu otomatis memakai CPU jika provider GPU tidak tersedia. Pada sistem lain digunakan CUDA jika tersedia, dengan CPU sebagai fallback. Status panduan menampilkan jumlah kandidat nut/fret saat model belum dapat membentuk grid; arahkan kursor ke teks status untuk melihat provider ONNX dan waktu pemrosesan.
 
+Deteksi otomatis juga mencoba normalisasi rotasi ±32° ketika pandangan biasa/mirror belum cukup kuat, sehingga leher gitar tidak harus benar-benar horizontal. Dua grid YOLO yang konsisten boleh menampilkan panduan walaupun tracker keyframe utama belum siap; tracker antarfame web menjembatani sampai deteksi ulang. Dalam mode kalibrasi manual, perpindahan tangan/tekstur tidak lagi mematikan marker, tetapi pemeriksaan framing, flip, geometri kolaps, gambar kosong, dan kehilangan tracking tetap berlaku.
+
 Pada koreksi stem, frekuensi fundamental selalu diestimasi pada satu rentang gitar yang tetap (55–440 Hz), terlepas dari senar yang dipilih. Pilihan E2–E4 hanya menentukan frekuensi target untuk perhitungan cent dan arahan mengencangkan/mengendurkan; mengganti pilihan target tidak mengubah frekuensi yang diukur dari petikan yang sama.
 
 ## Struktur
