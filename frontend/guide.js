@@ -86,8 +86,8 @@ async function startGuideCamera() {
     guideMessage(data.status || 'Kamera membutuhkan kalibrasi ulang.', Boolean(data.registered));
     const provider = data.detector?.provider || 'belum dimuat';
     $('guide-status').title = data.timing_ms
-      ? `Alasan: ${data.reason || '-'} · ONNX: ${provider} · total ${data.timing_ms.total} ms · tracking ${data.timing_ms.tracking} ms · guard ${data.timing_ms.guard} ms`
-      : `Alasan: ${data.reason || '-'} · ONNX: ${provider}`;
+      ? `Backend: ${API} · Alasan: ${data.reason || '-'} · ONNX: ${provider} · total ${data.timing_ms.total} ms · tracking ${data.timing_ms.tracking} ms · guard ${data.timing_ms.guard} ms`
+      : `Backend: ${API} · Alasan: ${data.reason || '-'} · ONNX: ${provider}`;
     drawGuide();
   };
   guideSocket.onerror = () => { guideBusy = false; guideMarks = null; drawGuide(); guideMessage(`Koneksi panduan terputus. Periksa backend di ${API}.`); };
