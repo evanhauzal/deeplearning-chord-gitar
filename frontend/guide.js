@@ -84,6 +84,9 @@ async function startGuideCamera() {
       ? `● Panduan ${data.mode === 'auto' ? 'otomatis' : 'manual'}`
       : `● Kamera aktif / ${guideMode === 'auto' ? 'mencari otomatis' : 'kalibrasi manual'}`;
     guideMessage(data.status || 'Kamera membutuhkan kalibrasi ulang.', Boolean(data.registered));
+    $('guide-status').title = data.timing_ms
+      ? `Alasan: ${data.reason || '-'} · total ${data.timing_ms.total} ms · tracking ${data.timing_ms.tracking} ms · guard ${data.timing_ms.guard} ms`
+      : `Alasan: ${data.reason || '-'}`;
     drawGuide();
   };
   guideSocket.onerror = () => { guideBusy = false; guideMarks = null; drawGuide(); guideMessage(`Koneksi panduan terputus. Periksa backend di ${API}.`); };

@@ -4,7 +4,7 @@ from __future__ import annotations
 import sys
 import threading
 from pathlib import Path
-from time import monotonic
+from time import monotonic, perf_counter
 
 import cv2
 import numpy as np
@@ -25,6 +25,74 @@ from camera_guidance import framing_issue  # noqa: E402
 from fret_geometry import WireMotion, inspect_targets, measured_wires  # noqa: E402
 from perspective_tracker import PerspectiveTracker  # noqa: E402
 from playing_area import PlayingAreaGuard  # noqa: E402
+
+
+class _WebFrameBridge:
+    """Sequential optical flow for the wider gaps between browser frames.
+
+    The source tracker intentionally verifies against calibration/keyframes. This
+    lightweight bridge only accepts a constrained similarity transform, so a
+    small translation or zoom can reach the next verified frame without keeping
+    a flipped/collapsed grid alive.
+    """
+
+    def __init__(self):
+        self.gray = None
+        self.grid = None
+        self.saved_at = -1.0
+
+    def reset(self):
+        self.gray = self.grid = None
+        self.saved_at = -1.0
+
+    def predict(self, frame):
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        if self.gray is None or self.grid is None or gray.shape != self.gray.shape:
+            return None
+        mask = np.zeros_like(gray)
+        x, y, w, h = cv2.boundingRect(np.rint(self.grid).astype(np.int32))
+        pad = max(18, round(0.35 * max(w, h)))
+        cv2.rectangle(mask, (max(0, x - pad), max(0, y - pad)),
+                      (min(gray.shape[1] - 1, x + w + pad), min(gray.shape[0] - 1, y + h + pad)), 255, -1)
+        points = cv2.goodFeaturesToTrack(self.gray, 140, 0.008, 4, mask=mask, blockSize=3)
+        if points is None or len(points) < 10:
+            return None
+        options = dict(winSize=(31, 31), maxLevel=4,
+                       criteria=(cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 24, 0.01))
+        moved, status, _ = cv2.calcOpticalFlowPyrLK(self.gray, gray, points, None, **options)
+        if moved is None or status is None:
+            return None
+        back, backward, _ = cv2.calcOpticalFlowPyrLK(gray, self.gray, moved, None, **options)
+        if back is None or backward is None:
+            return None
+        good = (status.ravel().astype(bool) & backward.ravel().astype(bool)
+                & np.isfinite(moved).all(axis=(1, 2))
+                & (np.linalg.norm(back - points, axis=2).ravel() < 2.2))
+        if good.sum() < 8:
+            return None
+        matrix, inliers = cv2.estimateAffinePartial2D(
+            points[good, 0], moved[good, 0], method=cv2.RANSAC,
+            ransacReprojThreshold=2.4, maxIters=400, confidence=0.99)
+        if matrix is None or inliers is None or inliers.mean() < 0.58:
+            return None
+        scale = float(np.linalg.norm(matrix[0, :2]))
+        if not 0.72 <= scale <= 1.38 or matrix[0, 0] < 0.94 * scale:
+            return None
+        corners = cv2.transform(self.grid.reshape(1, -1, 2), matrix)[0]
+        before = abs(cv2.contourArea(self.grid[[0, 1, 3, 2]]))
+        after = abs(cv2.contourArea(corners[[0, 1, 3, 2]]))
+        if before < 1 or not 0.48 <= after / before <= 2.0:
+            return None
+        try:
+            calibration_transform(corners, frame.shape)
+        except ValueError:
+            return None
+        return corners.astype(np.float32)
+
+    def commit(self, frame, grid):
+        self.gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+        self.grid = np.asarray(grid, dtype=np.float32).copy()
+        self.saved_at = monotonic()
 
 
 class _SharedPoseDetector:
@@ -77,6 +145,10 @@ class GuideSession:
         self.observation = None
         self.wire_motion = None
         self.observed_at = -1.0
+        self.bridge = _WebFrameBridge()
+        self.last_grid = None
+        self.last_grid_at = -1.0
+        self.last_points = None
 
     def _new_auto(self):
         if self.detector is None:
@@ -100,6 +172,10 @@ class GuideSession:
         self.observation = None
         self.wire_motion = None
         self.observed_at = -1.0
+        self.bridge.reset()
+        self.last_grid = None
+        self.last_grid_at = -1.0
+        self.last_points = None
         if self.hand_guard is not None:
             self.hand_guard.reset()
 
@@ -130,6 +206,7 @@ class GuideSession:
         if corners is not None:
             # Kalibrasi baru yang invalid tidak boleh mempertahankan posisi lama.
             self.manual = None
+            self._reset_guard()
             points = np.asarray(corners, dtype=np.float32)
             if (points.shape != (4, 2) or not np.isfinite(points).all()
                     or (points <= 0).any() or (points >= 1).any()):
@@ -141,7 +218,6 @@ class GuideSession:
                                                  single_anchor_grace=12)
             except ValueError as exc:
                 return None, str(exc) + " Klik Kalibrasi Ulang."
-            self._reset_guard()
             return points, "Kalibrasi manual aktif; titik mengikuti leher gitar."
         if self.manual is None:
             return None, "Klik Kalibrasi 4 Titik, atau kembali ke Mode Otomatis."
@@ -171,6 +247,7 @@ class GuideSession:
             return None, f"Deteksi otomatis tidak tersedia: {exc}. Gunakan Kalibrasi 4 Titik."
 
     def process(self, image: Image.Image, label: str, corners=None, mode="auto") -> dict:
+        started = perf_counter()
         shape = chord(label)
         frame = self._frame(image)
         height, width = frame.shape[:2]
@@ -179,19 +256,40 @@ class GuideSession:
         if corners is not None:
             mode = "manual"
         self._set_mode(mode)
+        bridged = self.bridge.predict(frame) if corners is None else None
+        tracking_started = perf_counter()
         if self.mode == "auto":
             grid, status = self._automatic_grid(frame)
         else:
             grid, status = self._manual_grid(frame, corners)
+        tracking_ms = (perf_counter() - tracking_started) * 1000
+        recovery = False
         if grid is None:
-            return self._waiting(label, status)
+            # A browser frame can be much farther apart than camera frames in the
+            # desktop loop. Use sequential motion only for a short, textured gap.
+            if bridged is not None:
+                grid = bridged
+                recovery = True
+                status = "Mengikuti gerakan antarfame sambil memulihkan verifikasi."
+            elif (self.last_grid is not None and monotonic() - self.last_grid_at <= 0.32
+                  and np.std(frame) >= 8.0):
+                grid = self.last_grid.copy()
+                recovery = True
+                status = "Panduan ditahan singkat sambil mencari posisi kembali."
+            else:
+                return self._waiting(label, status, started=started, tracking_ms=tracking_ms,
+                                     reason="tracking_lost")
+
+        self.bridge.commit(frame, grid)
 
         fingering = self._fingering(shape)
         marks = calibrated_marks(cv2.getPerspectiveTransform(UNIT_CORNERS, np.float32(grid)), fingering)
         issue = framing_issue(frame.shape, grid, marks)
         if issue is not None:
-            return self._waiting(label, issue)
+            return self._waiting(label, issue, started=started, tracking_ms=tracking_ms,
+                                 reason="unsafe_framing")
 
+        verification = "geometry"
         if self.mode == "auto":
             # Jalur desktop memverifikasi kawat fret dan enam senar pada piksel,
             # bukan hanya mempercayai quadrilateral hasil detektor.
@@ -213,25 +311,58 @@ class GuideSession:
             if fresh is None and self.observation is not None and self.wire_motion is not None:
                 measured_grid = self.wire_motion.follow(
                     frame, grid, max((fret for _, fret, _ in fingering), default=4))
-            marks, issue = inspect_targets(frame, measured_grid, self.observation, fingering)
-            if issue is not None:
-                return self._waiting(label, issue)
+            inspected, issue = inspect_targets(frame, measured_grid, self.observation, fingering)
+            if inspected is not None:
+                marks = inspected
+                verification = "pixel"
+            elif self.auto is None or self.auto.tracker is None:
+                # Before YOLO has produced two compatible grids, do not invent a
+                # position. Once locked, failed wire/string inspection is treated
+                # as incomplete evidence rather than proof that the grid is bad.
+                return self._waiting(label, issue, started=started, tracking_ms=tracking_ms,
+                                     reason="awaiting_yolo_lock")
 
+        guard_started = perf_counter()
         guard = self._guard()
         if guard is not None and guard.update(frame, grid, fingering, monotonic()):
-            return self._waiting(label, "Area fret tertutup atau belum stabil. Angkat tangan sebentar agar panduan muncul.")
+            return self._waiting(
+                label, "Area fret tertutup atau belum stabil. Angkat tangan sebentar agar panduan muncul.",
+                started=started, tracking_ms=tracking_ms,
+                guard_ms=(perf_counter() - guard_started) * 1000, reason="playing_area_blocked")
 
         source = "YOLO Pose + optical flow" if self.mode == "auto" else "kalibrasi manual + optical flow"
-        return {
+        if recovery:
+            active_status = status
+        elif self.mode == "auto" and verification == "geometry":
+            active_status = "Panduan aktif; YOLO terkunci, verifikasi senar sedang diperbarui."
+        else:
+            active_status = f"Panduan aktif ({source})."
+        result = {
             "type": "guide", "chord": label, "registered": True, "mode": self.mode,
-            "status": f"Panduan aktif ({source}).", "automatic_available": self.detector is not None,
+            "status": active_status, "automatic_available": self.detector is not None,
+            "reason": "recovery" if recovery else "ready", "verification": verification,
             "corners": (np.asarray(grid) / (width, height)).tolist(),
             "points": [{"string": string, "fret": fret, "finger": finger,
                         "x": float(x / width), "y": float(y / height)}
                        for (string, fret, finger), (x, y) in zip(fingering, marks)],
         }
+        self.last_grid = np.asarray(grid, dtype=np.float32).copy()
+        self.last_grid_at = monotonic()
+        self.last_points = result["points"]
+        result["timing_ms"] = self._timing(started, tracking_ms,
+                                             (perf_counter() - guard_started) * 1000)
+        return result
 
-    def _waiting(self, label, message):
-        return {"type": "guide", "chord": label, "registered": False, "mode": self.mode,
+    @staticmethod
+    def _timing(started, tracking_ms=0.0, guard_ms=0.0):
+        return {"total": round((perf_counter() - started) * 1000, 1),
+                "tracking": round(tracking_ms, 1), "guard": round(guard_ms, 1)}
+
+    def _waiting(self, label, message, *, started=None, tracking_ms=0.0, guard_ms=0.0,
+                 reason="waiting"):
+        result = {"type": "guide", "chord": label, "registered": False, "mode": self.mode,
                 "automatic_available": self.detector is not None,
-                "status": message, "corners": [], "points": []}
+                "status": message, "reason": reason, "corners": [], "points": []}
+        if started is not None:
+            result["timing_ms"] = self._timing(started, tracking_ms, guard_ms)
+        return result

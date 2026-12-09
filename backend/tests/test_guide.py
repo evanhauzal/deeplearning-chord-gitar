@@ -73,3 +73,36 @@ def test_automatic_mode_without_detector_gives_manual_fallback(neck_image):
     assert result["registered"] is False
     assert result["mode"] == "auto"
     assert "Kalibrasi 4 Titik" in result["status"]
+
+
+def test_auto_lock_is_visible_while_pixel_verification_recovers(neck_image):
+    frame, corners = neck_image
+
+    class LockedAuto:
+        tracker = object()
+        evidence = None
+
+        def update_grid(self, _frame):
+            return np.float32(corners) * (480, 360), "Posisi leher gitar ditemukan"
+
+    guide = GuideSession(automatic=True, detector=False, hand_guard=False)
+    guide.detector = object()
+    guide.auto = LockedAuto()
+    result = guide.process(frame, "C_maj", mode="auto")
+    assert result["registered"] is True
+    assert result["verification"] == "geometry"
+    assert result["reason"] == "ready"
+    assert result["timing_ms"]["total"] >= 0
+
+
+def test_web_frame_bridge_tracks_motion_when_keyframe_tracker_misses(neck_image):
+    frame, corners = neck_image
+    guide = GuideSession(automatic=False, hand_guard=False)
+    initial = guide.process(frame, "C_maj", corners, mode="manual")
+    guide.manual.update = lambda _frame: None
+    shifted = Image.fromarray(np.roll(np.asarray(frame), 12, axis=1))
+    recovered = guide.process(shifted, "C_maj", mode="manual")
+    assert recovered["registered"] is True
+    assert recovered["reason"] == "recovery"
+    movement = (recovered["points"][0]["x"] - initial["points"][0]["x"]) * 480
+    assert abs(movement - 12) < 2
