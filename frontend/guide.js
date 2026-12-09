@@ -1,7 +1,8 @@
-/* Panduan fret kamera: kalibrasi 4 sudut, optical flow diproses per tab oleh backend.
-   Frame 480x360 dan canvas overlay sama persis; tidak ada CSS mirror/flip. */
+/* Panduan fret kamera: YOLO Pose + optical flow, dengan kalibrasi manual sebagai fallback.
+   Frame 640x480 dan canvas overlay sama persis; tidak ada CSS mirror/flip. */
 let guideStream = null, guideSocket = null, guideTimer = null, guideBusy = false;
 let guideCalibration = null, guidePending = null, guideMarks = null, guideLastFrame = 0, guideCalibrationInFlight = false;
+let guideMode = 'auto';
 const guideNames = ['nut senar 6', 'nut senar 1', 'fret 4 senar 6', 'fret 4 senar 1'];
 
 function guideMessage(text, ready = false) {
@@ -59,7 +60,9 @@ async function startGuideCamera() {
   $('guide-placeholder').classList.add('hidden');
   $('guide-indicator').textContent = '● Kamera aktif'; $('guide-indicator').classList.add('active');
   $('guide-calibrate').disabled = false;
-  guideMessage('Kamera siap. Tekan Kalibrasi 4 Titik, lalu tandai nut dan fret 4.');
+  guideMode = 'auto';
+  guideMessage('Mencari nut dan kawat fret secara otomatis. Tampilkan nut sampai fret akor.');
+  $('guide-auto').disabled = false;
   guideSocket = new WebSocket(WS + '/ws/fret-guide');
   guideSocket.onmessage = event => {
     guideBusy = false;
@@ -76,22 +79,26 @@ async function startGuideCamera() {
     guidePending = null;
     guideMarks = data.registered ? data : null;
     guideLastFrame = Date.now();
+    if (data.mode) guideMode = data.mode;
+    $('guide-indicator').textContent = data.registered
+      ? `● Panduan ${data.mode === 'auto' ? 'otomatis' : 'manual'}`
+      : `● Kamera aktif / ${guideMode === 'auto' ? 'mencari otomatis' : 'kalibrasi manual'}`;
     guideMessage(data.status || 'Kamera membutuhkan kalibrasi ulang.', Boolean(data.registered));
     drawGuide();
   };
   guideSocket.onerror = () => { guideBusy = false; guideMarks = null; drawGuide(); guideMessage(`Koneksi panduan terputus. Periksa backend di ${API}.`); };
   guideSocket.onclose = () => { if (step === 2 && guideStream) guideMessage('Koneksi panduan terputus. Muat ulang halaman dan coba lagi.'); };
-  const capture = document.createElement('canvas'); capture.width = 480; capture.height = 360;
+  const capture = document.createElement('canvas'); capture.width = 640; capture.height = 480;
   guideTimer = setInterval(() => {
     if (guideMarks && Date.now() - guideLastFrame > 2500) { guideMarks = null; drawGuide(); guideMessage('Pelacakan tertunda; titik disembunyikan. Tahan gitar atau kalibrasi ulang.'); }
     if (guideBusy || guideSocket?.readyState !== WebSocket.OPEN || $('guide-video').readyState < 2 || guideCalibration) return;
-    capture.getContext('2d').drawImage($('guide-video'), 0, 0, 480, 360);
-    const payload = {type:'frame', chord:selectedChord, image:capture.toDataURL('image/jpeg',.72).split(',')[1]};
+    capture.getContext('2d').drawImage($('guide-video'), 0, 0, 640, 480);
+    const payload = {type:'frame', chord:selectedChord, mode:guideMode, image:capture.toDataURL('image/jpeg',.86).split(',')[1]};
     if (guidePending) payload.corners = guidePending;
     guideBusy = true;
     guideCalibrationInFlight = Boolean(payload.corners);
     guideSocket.send(JSON.stringify(payload));
-  }, 250);
+  }, 100);
 }
 
 function stopGuide() {
@@ -102,9 +109,10 @@ function stopGuide() {
   $('guide-placeholder').classList.remove('hidden');
   $('guide-indicator').textContent = '● Kamera belum aktif'; $('guide-indicator').classList.remove('active');
   $('guide-calibrate').disabled = true;
+  $('guide-auto').disabled = true;
   $('guide-overlay').classList.remove('calibrating');
-  guideBusy = guideCalibrationInFlight = false; guideCalibration = guidePending = guideMarks = null;
-  guideMessage('Arahkan kamera ke nut dan empat fret pertama. Kalibrasi diperlukan sebelum titik jari tampil.');
+  guideBusy = guideCalibrationInFlight = false; guideCalibration = guidePending = guideMarks = null; guideMode = 'auto';
+  guideMessage('Mode otomatis akan mencari nut dan fret. Kalibrasi 4 titik tersedia sebagai cadangan.');
   drawGuide();
 }
 
@@ -113,9 +121,16 @@ $('guide-activate').onclick = () => startGuideCamera().catch(e => {
 });
 $('guide-calibrate').onclick = () => {
   if (!guideStream) return;
-  guideMarks = null; guidePending = null; guideCalibration = [];
+  guideMode = 'manual'; guideMarks = null; guidePending = null; guideCalibration = [];
   $('guide-overlay').classList.add('calibrating');
   guideMessage(`Klik ${guideNames[0]} pada video. Jauhkan tangan dari fretboard.`); drawGuide();
+};
+$('guide-auto').onclick = () => {
+  if (!guideStream) return;
+  guideMode = 'auto'; guideCalibration = guidePending = guideMarks = null;
+  $('guide-overlay').classList.remove('calibrating');
+  guideMessage('Mencari ulang nut dan kawat fret secara otomatis. Jauhkan tangan sebentar.');
+  drawGuide();
 };
 $('guide-overlay').onpointerdown = event => {
   if (!guideCalibration) return;

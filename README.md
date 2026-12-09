@@ -2,7 +2,7 @@
 
 Aplikasi web tiga tahap: **Koreksi Stem → Panduan Fret → Deteksi Akor Audio–Visual**. Browser menangkap perangkat, backend FastAPI memproses audio/gambar secara lokal. Pemrosesan tidak mengirim data ke layanan eksternal.
 
-Di **Tahap 2**, kamera menyala setelah izin browser diberikan. Pilih akor, lalu tekan **Kalibrasi 4 Titik** pada video dan klik berurutan: nut senar 6, nut senar 1, fret 4 senar 6, fret 4 senar 1. Titik bernomor jari ditampilkan di atas leher gitar dan mengikuti gerakannya memakai geometri/optical-flow dari `PANDUAN CHORD/`. Bila pelacakan gagal, titik disembunyikan; lakukan kalibrasi ulang. Kamera tidak dicerminkan. Kalibrasi memakai *perkiraan geometri*, terutama untuk akor di atas fret 4; panduan ini tidak mengklaim telah memverifikasi posisi jari atau mendeteksi leher gitar otomatis. Diagram statis tetap tersedia sebagai referensi.
+Di **Tahap 2**, kamera menyala setelah izin browser diberikan. Mode otomatis memakai model YOLO Pose ONNX dari `PANDUAN CHORD/` untuk mendeteksi nut dan kawat fret, lalu optical flow mengikuti gerakan gitar dan melakukan deteksi ulang bila kunci hilang. Jika kondisi kamera belum dapat dideteksi, tekan **Kalibrasi 4 Titik** dan klik berurutan: nut senar 6, nut senar 1, fret 4 senar 6, fret 4 senar 1; tombol **Mode Otomatis** mengembalikan pencarian otomatis. Model telapak/tangan dan perubahan permukaan dari sumber asli dipakai untuk menyembunyikan titik ketika area fret tertutup atau belum stabil. Kamera tidak dicerminkan. Panduan menunjukkan target posisi, tetapi tidak mengklaim telah memverifikasi bahwa jari benar-benar menekan senar dengan benar. Diagram statis tetap tersedia sebagai referensi.
 
 ## Struktur
 

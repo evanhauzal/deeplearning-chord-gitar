@@ -26,7 +26,7 @@ Nama: [ISI NAMA] · NIM: [ISI NIM] · Program studi/institusi: [ISI] · Pembimbi
 2. Membandingkan model V1, V2, dan tiga arsitektur benchmark.
 3. Mengintegrasikan model terlatih ke aplikasi web tiga tahap.
 
-**Batasan singkat:** panduan kamera memerlukan kalibrasi manual; belum ada angka uji pengguna/perangkat nyata.
+**Batasan singkat:** panduan kamera menyediakan deteksi nut/fret otomatis dan kalibrasi manual sebagai fallback, tetapi belum ada angka uji pengguna/perangkat nyata.
 
 **Catatan presenter:** Metrik yang dibahas setelah ini adalah hasil pengujian pada 208 pasangan uji berdasarkan kelas.
 
@@ -43,7 +43,7 @@ FastAPI / WebSocket
 
 **Visual:** buat diagram 3 kotak berdasarkan alur di atas; [SISIPKAN SCREENSHOT TAHAP 1/2/3 MILIK SENDIRI].
 
-**Catatan presenter:** Model aplikasi memuat `TRAINING_REPORTS_AUGMENTED_AUDIO/best_mobilenetv3_audiocnn_aug.pt`. Panduan fret adalah geometri/optical flow, **bukan** deteksi jari yang memvalidasi cara bermain.
+**Catatan presenter:** Model aplikasi memuat `TRAINING_REPORTS_AUGMENTED_AUDIO/best_mobilenetv3_audiocnn_aug.pt`. Panduan fret memakai YOLO Pose untuk nut/fret, optical flow untuk tracking, dan model tangan untuk menjaga overlay; fitur ini **bukan** deteksi jari yang memvalidasi cara bermain.
 
 ## Slide 5 — Dataset: jumlah dan kelas
 
@@ -135,13 +135,13 @@ FastAPI / WebSocket
 
 ## Slide 12 — Antarmuka dan panduan fret
 
-1. Pilih akor pada katalog.
-2. Aktifkan kamera dan klik 4 titik: nut S6, nut S1, fret 4 S6, fret 4 S1.
-3. Titik jari diproyeksikan ke video; jika tracking hilang, titik disembunyikan.
+1. Pilih akor dan aktifkan kamera; YOLO Pose mencari nut/fret secara otomatis.
+2. Optical flow mengikuti gitar dan model tangan menyembunyikan overlay saat area tertutup.
+3. Jika otomatis belum terkunci, klik 4 titik: nut S6, nut S1, fret 4 S6, fret 4 S1.
 
 **Visual:** [SISIPKAN SCREENSHOT ASLI TAHAP 2 SAAT TITIK TAMPIL DI LEHER GITAR].
 
-**Catatan presenter:** Kamera tidak dicerminkan. Deteksi leher otomatis belum digunakan di web; tidak ada klaim bahwa penempatan jari pemain terverifikasi otomatis. Lihat `backend/services/guide_service.py`.
+**Catatan presenter:** Kamera tidak dicerminkan. Deteksi otomatis menentukan geometri nut/fret, bukan memverifikasi bahwa penempatan jari pemain benar. Lihat `backend/services/guide_service.py`.
 
 ## Slide 13 — Hasil akhir, kesalahan, dan keterbatasan
 

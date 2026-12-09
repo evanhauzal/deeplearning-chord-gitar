@@ -121,7 +121,8 @@ async def fret_guide_socket(ws: WebSocket):
                 continue
             try:
                 result = await asyncio.to_thread(guide.process, decode_image(message["image"]),
-                                                 message["chord"], message.get("corners"))
+                                                 message["chord"], message.get("corners"),
+                                                 message.get("mode", "auto"))
                 await ws.send_json(result)
             except (ValueError, KeyError, cv2.error) as exc:
                 await ws.send_json({"type": "guide", "registered": False, "points": [],

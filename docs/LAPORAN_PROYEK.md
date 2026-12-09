@@ -28,7 +28,7 @@ Pemain gitar pemula perlu memastikan keenam senar berada pada nada standar, meng
 - Mengimplementasikan alur **stem → panduan fret → deteksi akor audio–visual**.
 - Mengukur Top-1, Top-3, macro F1, akurasi lima kategori, dan coverage pasangan pada data uji.
 - Membandingkan arsitektur dengan protokol benchmark yang tercatat di `BENCHMARK_3_MODELS/benchmark_comparison.md`.
-- **Batasan:** foto dan audio dipasangkan berdasarkan label kelas; bukan pasangan kejadian yang direkam bersamaan. Panduan fret membutuhkan empat klik kalibrasi, menggunakan perkiraan geometri/optical flow, dan **tidak** memeriksa apakah jari benar-benar menekan senar. Aplikasi belum mempunyai hasil pengukuran akurasi perangkat nyata atau studi pengguna yang dapat dikutip di sini.
+- **Batasan:** foto dan audio dipasangkan berdasarkan label kelas; bukan pasangan kejadian yang direkam bersamaan. Panduan fret memakai YOLO Pose untuk deteksi nut/fret, optical flow untuk pelacakan, dan kalibrasi empat titik sebagai fallback; fitur ini tetap **tidak** memeriksa apakah jari benar-benar menekan senar dengan benar. Aplikasi belum mempunyai hasil pengukuran akurasi perangkat nyata atau studi pengguna yang dapat dikutip di sini.
 
 ## BAB II — Dasar Teori dan Rancangan
 
@@ -101,7 +101,7 @@ V1 menggunakan implementasi `train_and_evaluate.py`; V2 memakai cache fitur sert
 ### 3.4 Rancangan aplikasi
 
 1. **Koreksi stem:** browser mengirim audio dari satu senar kosong; backend mengestimasi frekuensi pYIN pada 16 kHz, mengabaikan 0,3 detik awal, lalu membandingkan dengan E2/A2/D3/G3/B3/E4 (toleransi awal ±5 cent).
-2. **Panduan fret:** pengguna memilih akor, menyalakan kamera, kemudian mengklik nut senar 6, nut senar 1, fret 4 senar 6, fret 4 senar 1. Backend memproyeksikan titik jari dari geometri fret dan mengikuti perubahan perspektif lewat optical flow; titik disembunyikan jika pelacakan hilang. Diagram statis tetap tersedia.
+2. **Panduan fret:** pengguna memilih akor dan menyalakan kamera. Model YOLO Pose ONNX mendeteksi nut/fret secara berkala, sedangkan optical flow mengikuti perubahan perspektif di antara deteksi. Jika mode otomatis belum menemukan posisi, pengguna dapat mengklik nut senar 6, nut senar 1, fret 4 senar 6, dan fret 4 senar 1 sebagai kalibrasi manual. Model telapak/tangan serta pemeriksaan perubahan permukaan menyembunyikan titik ketika fretboard tertutup atau belum stabil. Diagram statis tetap tersedia.
 3. **Deteksi akor:** mikrofon dan kamera memasok audio serta frame ke WebSocket; sistem menunggu onset petikan, memeriksa kualitas input, menghasilkan Top-1/Top-3 dan mencocokkan Top-1 dengan akor target. Model aplikasi memuat `TRAINING_REPORTS_AUGMENTED_AUDIO/best_mobilenetv3_audiocnn_aug.pt` (`backend/services/multimodal_service.py`).
 
 **Diagram alur yang dapat digambar untuk laporan:** `Browser (mikrofon + kamera) → FastAPI/WebSocket → [tuner pYIN | panduan fret terkalibrasi | preprocessing audio + citra → model 39 kelas] → hasil di UI`. Untuk menggambar screenshot antarmuka, **[SISIPKAN TANGKAPAN LAYAR TAHAP 1/2/3 DARI PERANGKAT SENDIRI]**; jangan gunakan contoh foto dataset sebagai bukti demo kamera langsung.
@@ -158,7 +158,7 @@ Sistem menyediakan satu alur web untuk penyeteman, panduan posisi akor dengan ka
 
 1. Tambah rekaman dan gambar nyata tersinkronisasi dengan perangkat/cahaya yang bervariasi; evaluasi pada subjek/perangkat yang tidak muncul di train.
 2. Perbaiki coverage split per kelas, khususnya kelas yang audio uji tidak mempunyai gambar dalam split yang sama; kumpulkan lebih banyak contoh `sus` dan `7`.
-3. Ukur latensi **end-to-end**, kegagalan izin perangkat, serta keakuratan panduan fret menggunakan gitar nyata; bandingkan kalibrasi manual dengan deteksi fretboard otomatis jika dependensi tersedia.
+3. Ukur latensi **end-to-end**, kegagalan izin perangkat, tingkat keberhasilan deteksi otomatis versus kalibrasi manual, serta keakuratan panduan fret menggunakan gitar nyata.
 
 ## Lampiran — Sumber angka dan pekerjaan akhir
 
