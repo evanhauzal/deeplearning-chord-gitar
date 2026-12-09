@@ -4,6 +4,8 @@ Aplikasi web tiga tahap: **Koreksi Stem → Panduan Fret → Deteksi Akor Audio�
 
 Di **Tahap 2**, kamera menyala setelah izin browser diberikan. Mode otomatis memakai model YOLO Pose ONNX dari `PANDUAN CHORD/` untuk mendeteksi nut dan kawat fret, lalu optical flow mengikuti gerakan gitar dan melakukan deteksi ulang bila kunci hilang. Adapter web menambahkan tracking antarfame untuk menjembatani jeda JPEG/WebSocket serta grace period singkat agar panduan tidak berkedip akibat satu frame gagal; overlay tetap disembunyikan jika framing/geometri tidak aman atau area permainan tertutup. Jika kondisi kamera belum dapat dideteksi, tekan **Kalibrasi 4 Titik** dan klik berurutan: nut senar 6, nut senar 1, fret 4 senar 6, fret 4 senar 1; tombol **Mode Otomatis** mengembalikan pencarian otomatis. Kamera tidak dicerminkan. Panduan menunjukkan target posisi, tetapi tidak mengklaim telah memverifikasi bahwa jari benar-benar menekan senar dengan benar. Diagram statis tetap tersedia sebagai referensi.
 
+Pada Windows, backend memprioritaskan GPU melalui ONNX Runtime DirectML (`DmlExecutionProvider`), lalu otomatis memakai CPU jika provider GPU tidak tersedia. Pada sistem lain digunakan CUDA jika tersedia, dengan CPU sebagai fallback. Status panduan menampilkan jumlah kandidat nut/fret saat model belum dapat membentuk grid; arahkan kursor ke teks status untuk melihat provider ONNX dan waktu pemrosesan.
+
 ## Struktur
 
 Untuk penyusunan tugas akhir/presentasi, gunakan [draf laporan](docs/LAPORAN_PROYEK.md) dan [naskah slide PPT](docs/SLIDE_PRESENTASI.md). Keduanya merujuk pada angka evaluasi dan aset yang sudah ada; lengkapi identitas, sitasi primer, dan hasil uji perangkat nyata sebelum dikumpulkan.

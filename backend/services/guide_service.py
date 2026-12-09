@@ -120,6 +120,11 @@ class _SharedPoseDetector:
     def error(cls):
         return cls._error
 
+    @classmethod
+    def diagnostics(cls):
+        detector = cls._detector
+        return dict(getattr(detector, "last_debug", {}) or {})
+
     def __call__(self, frame):
         detector = self.get()
         if detector is None:
@@ -239,7 +244,21 @@ class GuideSession:
             detail = f": {error}" if error else ""
             return None, f"Deteksi otomatis tidak tersedia{detail}. Gunakan Kalibrasi 4 Titik."
         try:
-            return self.auto.update_grid(frame)
+            grid, status = self.auto.update_grid(frame)
+            if grid is None:
+                debug = _SharedPoseDetector.diagnostics()
+                nuts, frets = debug.get("nut"), debug.get("fret")
+                raw_nuts, raw_frets = debug.get("raw_nut"), debug.get("raw_fret")
+                if nuts == 0 and frets == 0:
+                    if raw_nuts or raw_frets:
+                        status = (f"YOLO melihat {raw_nuts or 0} kandidat nut dan {raw_frets or 0} fret, "
+                                  "tetapi keypoint belum cukup jelas. Dekatkan nut dan kurangi pantulan cahaya.")
+                    else:
+                        status = "YOLO belum melihat nut/fret. Dekatkan leher gitar dan tampilkan nut sampai fret keempat."
+                elif nuts is not None and frets is not None:
+                    status = (f"YOLO mendeteksi {nuts} nut dan {frets} fret; belum cukup konsisten "
+                              "untuk membentuk grid. Tahan gitar sebentar.")
+            return grid, status
         except RuntimeError as exc:
             # onnxruntime belum terpasang/model gagal dibuka: manual tetap tersedia.
             self.auto = None
@@ -341,6 +360,7 @@ class GuideSession:
             "type": "guide", "chord": label, "registered": True, "mode": self.mode,
             "status": active_status, "automatic_available": self.detector is not None,
             "reason": "recovery" if recovery else "ready", "verification": verification,
+            "detector": _SharedPoseDetector.diagnostics(),
             "corners": (np.asarray(grid) / (width, height)).tolist(),
             "points": [{"string": string, "fret": fret, "finger": finger,
                         "x": float(x / width), "y": float(y / height)}
@@ -362,7 +382,8 @@ class GuideSession:
                  reason="waiting"):
         result = {"type": "guide", "chord": label, "registered": False, "mode": self.mode,
                 "automatic_available": self.detector is not None,
-                "status": message, "reason": reason, "corners": [], "points": []}
+                "status": message, "reason": reason, "detector": _SharedPoseDetector.diagnostics(),
+                "corners": [], "points": []}
         if started is not None:
             result["timing_ms"] = self._timing(started, tracking_ms, guard_ms)
         return result

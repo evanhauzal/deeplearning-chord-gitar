@@ -34,7 +34,20 @@ class PoseDetector:
         ort.disable_telemetry_events()
         options = ort.SessionOptions()
         options.intra_op_num_threads = threads
-        self.session = ort.InferenceSession(str(model), sess_options=options, providers=["CPUExecutionProvider"])
+        available = ort.get_available_providers()
+        # Prefer a real GPU provider, but keep the same model portable on CPU.
+        # DirectML is the zero-CUDA Windows path used by the web backend laptop.
+        if "CUDAExecutionProvider" in available:
+            providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
+        elif "DmlExecutionProvider" in available:
+            options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+            options.enable_mem_pattern = False
+            providers = ["DmlExecutionProvider", "CPUExecutionProvider"]
+        else:
+            providers = ["CPUExecutionProvider"]
+        self.session = ort.InferenceSession(str(model), sess_options=options, providers=providers)
+        self.provider = self.session.get_providers()[0]
+        self.last_debug = {"provider": self.provider}
         self.input = self.session.get_inputs()[0].name
 
     def __call__(self, frame):
@@ -53,8 +66,10 @@ class PoseDetector:
         scores = raw[:, 4:6].max(axis=1)
         classes = raw[:, 4:6].argmax(axis=1)
         groups = []
-        for kind, limit in [(1, 0.18), (0, 0.20)]:
+        raw_counts = {}
+        for name, kind, limit in [("nut", 1, 0.18), ("fret", 0, 0.20)]:
             keep = (classes == kind) & (scores > limit) & np.isfinite(raw).all(axis=1)
+            raw_counts[name] = int(keep.sum())
             anchors, selected_scores = raw[keep], scores[keep]
             boxes = anchors[:, :4].copy()
             boxes[:, :2] -= boxes[:, 2:] / 2
@@ -72,6 +87,9 @@ class PoseDetector:
                 if np.min(np.diff(order)) >= 0.035:
                     result.append(line)
             groups.append(result)
+        self.last_debug = {"provider": self.provider, "raw_nut": raw_counts["nut"],
+                           "raw_fret": raw_counts["fret"], "nut": len(groups[0]),
+                           "fret": len(groups[1])}
         return groups
 
 
